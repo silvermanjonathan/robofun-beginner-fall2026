@@ -1,0 +1,1259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Showcase: every project, finished | Beyond Vibe Coding beginner</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* Lecture Light: built for a projector in a room with the lights on.
+   Light ground, near-black text, few accents, no hairlines. */
+:root{
+  --paper:#F4F0E6;
+  --card:#FFFDF7;
+  --ink:#17181B;
+  --ink-soft:#4A4D53;
+  --rule:#D3CBB8;
+  --teal:#0E4D52;
+  --teal-deep:#0A3A3E;
+  --clay:#9C2B22;
+  --ochre:#8A5A00;
+  --ochre-line:#D99B12;
+  --ochre-tint:#FBF2DC;
+  --green:#1D5B39;
+  --green-tint:#E8F1E9;
+  --green-ink:#122B1C;
+  --code-bg:#EDE7D9;
+}
+*{box-sizing:border-box}
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:'DM Sans',system-ui,sans-serif; font-size:18px; font-weight:500;
+  line-height:1.65;
+}
+header.top{
+  background:var(--teal); color:#FFFDF7;
+  border-bottom:6px solid var(--ochre-line); padding:30px 22px 26px;
+}
+.wrap{max-width:1080px; margin:0 auto}
+/* prose lines stay at reading length inside the wider column; code gets the width */
+p,li{max-width:72ch}
+.dates,.sessionlist li,.toolbar,.legend,.exits p,.card p,.stamp,.pill{max-width:none}
+.eyebrow{
+  font-family:'JetBrains Mono',monospace; font-size:13px; letter-spacing:.14em;
+  text-transform:uppercase; color:#F2D89B; margin:0 0 10px; font-weight:700;
+}
+h1{
+  font-family:'Bricolage Grotesque','DM Sans',sans-serif; font-weight:800;
+  font-size:clamp(29px,4.8vw,44px); line-height:1.1; margin:0 0 10px;
+}
+h2{
+  font-family:'Bricolage Grotesque','DM Sans',sans-serif; font-weight:700;
+  font-size:25px; line-height:1.2; margin:0 0 12px; color:var(--teal-deep);
+}
+h3{
+  font-family:'Bricolage Grotesque','DM Sans',sans-serif; font-weight:700;
+  font-size:20px; margin:0 0 8px; color:var(--teal-deep);
+}
+header.top h1,header.top h2{color:#FFFDF7}
+.sub{color:#EAE3D2; margin:0 0 16px; font-size:19px; font-weight:400}
+.dates{
+  display:flex; flex-wrap:wrap; gap:10px; margin-top:16px;
+  font-family:'JetBrains Mono',monospace; font-size:13.5px;
+}
+.pill{
+  border:2px solid rgba(255,253,247,.4); border-radius:999px; padding:5px 13px;
+  background:rgba(255,253,247,.08);
+}
+.pill b{color:#F2D89B; font-weight:700}
+main{padding:28px 22px 12px}
+section{
+  background:var(--card); border:2px solid var(--rule); border-radius:6px;
+  padding:22px 24px; margin:0 0 20px;
+}
+section.opener{border-left:8px solid var(--green)}
+.banner{margin:28px 0 18px; padding:22px 26px; border-radius:6px; color:#FFFDF7;
+  font-family:'Bricolage Grotesque','DM Sans',sans-serif; font-weight:800;
+  font-size:clamp(26px,4.2vw,40px); line-height:1.15; text-align:center}
+.banner small{display:block; margin-top:6px; font-family:'DM Sans',sans-serif;
+  font-weight:600; font-size:clamp(16px,2.2vw,20px)}
+.banner.think{background:var(--teal-deep)}
+.banner.type{background:var(--green)}
+section.objectives p, section.objectives li{font-size:24px; line-height:1.45}
+section.objectives li{margin-bottom:10px}
+section.chunk{border-left:8px solid var(--ochre-line)}
+section.hinge{border-left:8px solid var(--clay)}
+section.brief{border-left:8px solid var(--teal)}
+section.extension{border-left:8px solid var(--clay)}
+.chunk-no{
+  font-family:'JetBrains Mono',monospace; font-size:13px; letter-spacing:.12em;
+  text-transform:uppercase; color:var(--ochre); margin:0 0 8px; font-weight:700;
+}
+/* the label above the first question of each part of a program written line by line */
+.chunk-no.part{margin:24px 0 8px}
+p{margin:0 0 14px}
+ul,ol{margin:0 0 14px; padding-left:24px}
+li{margin:0 0 8px}
+.sessionlist li{max-width:none}
+code,pre{
+  /* JetBrains Mono ligatures turn != into a slashed equals and <= into a single
+     glyph; students then type a character that does not exist. Keep every
+     operator as the keys that produce it. */
+  font-variant-ligatures:none; font-feature-settings:"liga" 0,"calt" 0,"dlig" 0;
+}
+code{
+  font-family:'JetBrains Mono',monospace; font-size:.9em; font-weight:700;
+  background:var(--code-bg); color:#1E2A2B;
+  padding:2px 6px; border-radius:3px;
+}
+pre{
+  /* 19px, a little over the 18px prose, so code reads from the back of the room */
+  font-family:'JetBrains Mono',monospace; font-size:19px; line-height:1.6;
+  background:var(--code-bg); color:var(--ink); border:2px solid var(--rule);
+  border-left:6px solid #B9AF96; border-radius:4px;
+  padding:16px 18px; overflow-x:auto; margin:0 0 16px; font-weight:500;
+}
+pre code{background:none; padding:0; border-radius:0; font-size:inherit; font-weight:inherit; color:inherit}
+/* Python code, colored the way VS Code's light theme colors it, on white. Each color
+   clears 7:1 on white (render.py checks), and the same colors print. Color only, never
+   bold or italic, so every character keeps its width. */
+pre.py{background:#FFFFFF; color:#1F1F1F}
+pre.py .hk{color:#8A00B0} pre.py .hs{color:#0000FF} pre.py .hf{color:#6A4E14} pre.py .hc{color:#135C70} pre.py .hv{color:#001080} pre.py .hn{color:#00579A} pre.py .hq{color:#A31515} pre.py .he{color:#B00000} pre.py .hd{color:#035F3E} pre.py .hm{color:#006400}
+/* Indent guides on every code block, the lines VS Code draws down each step of
+   indentation, so even a line shown on its own shows how far in it goes. Each
+   four-space step is one box with a thick dark bar down its left edge. The box holds
+   the step's four spaces, or on a blank line one space drawn by the CSS and not part
+   of the text, so it is exactly as tall as a line wherever it sits and the bars join
+   up from line to line. The spaces never wrap, even where the printed worksheets let
+   code wrap. A border rather than a shadow, so the bars print. */
+pre.py .ig{
+  display:inline-block; width:4ch; vertical-align:top; white-space:pre;
+  border-left:6px solid #595959;
+}
+pre.py .ig:empty::before{content:" "}
+pre.anatomy{background:#FFFDF7; border-left:6px solid var(--teal)}
+pre.anatomy .cond{background:#FBF2DC; border-bottom:3px solid var(--ochre-line); padding:1px 2px}
+pre.anatomy .blk{background:#E8F1E9; border-left:3px solid var(--green); padding:1px 2px}
+pre.anatomy .nm{background:#E3EDEE; border-bottom:3px solid var(--teal); padding:1px 2px}
+pre.anatomy .arg{background:#F7E4E1; border-bottom:3px solid var(--clay); padding:1px 2px}
+pre.anatomy .lbl{color:var(--ink-soft); font-weight:700}
+pre.anatomy .lbl-n{color:var(--teal)}
+pre.anatomy .lbl-a{color:var(--clay)}
+.legend i.n{background:#E3EDEE; border-bottom:3px solid var(--teal)}
+.legend i.a{background:#F7E4E1; border-bottom:3px solid var(--clay)}
+pre.anatomy .lbl-c{color:var(--ochre)}
+pre.anatomy .lbl-b{color:var(--green)}
+.legend{display:flex; flex-wrap:wrap; gap:10px 22px; font-size:16px; margin:0 0 16px}
+.legend span{display:inline-flex; align-items:center; gap:8px; margin-right:18px}
+.legend i{display:inline-block; width:22px; height:16px; border-radius:2px; margin-right:8px}
+.legend i.c{background:#FBF2DC; border-bottom:3px solid var(--ochre-line)}
+.legend i.b{background:#E8F1E9; border-left:3px solid var(--green)}
+pre.out{
+  background:var(--green-tint); border-color:#A9C6B2;
+  border-left:6px solid var(--green); color:var(--green-ink);
+}
+.outlabel{
+  font-family:'JetBrains Mono',monospace; font-size:12.5px; letter-spacing:.1em;
+  text-transform:uppercase; color:var(--green); margin:0 0 7px; font-weight:700;
+}
+.predict{
+  border:2px dashed var(--ochre); border-radius:5px;
+  padding:16px 18px; margin:0 0 16px; background:var(--ochre-tint);
+}
+.predict p{margin:0 0 12px}
+.predict .q{font-weight:700}
+button.rev{
+  font-family:'DM Sans',sans-serif; font-size:16px; font-weight:700;
+  background:var(--teal); color:#FFFDF7; border:0; border-radius:4px;
+  padding:10px 18px; cursor:pointer;
+}
+button.rev:hover{background:var(--teal-deep)}
+button.rev.hint{background:var(--card); color:var(--ochre); border:2px solid var(--ochre-line); margin:0 10px 10px 0}
+button.rev.hint:hover{background:var(--ochre-tint)}
+.hints .ans{margin:0 0 12px; padding-top:10px; border-top:2px solid var(--ochre-line)}
+.ladder .ans{margin:12px 0 0; padding-top:12px; border-top:2px solid var(--ochre-line)}
+.ladder .ans p{margin:0 0 12px}
+.ladder .ans pre{margin:0 0 12px}
+.ladder .q b{color:var(--clay)}
+/* a What goes next? question: the line with a blank, then one button for each choice */
+.choices button.rev{
+  display:block; width:100%; text-align:left; margin:0 0 10px;
+  background:var(--card); color:var(--ink); border:2px solid var(--teal);
+  font-size:18px; padding:12px 16px; white-space:pre-wrap;
+}
+.choices.code button.rev{font-family:'JetBrains Mono',monospace; font-variant-ligatures:none}
+.choices button.rev:hover{background:var(--ochre-tint)}
+.choices button.rev[aria-expanded="true"]{border-width:4px}
+.ladder .choices .ans{margin:0 0 14px; padding:10px 0 2px 14px; border-top:0}
+.ladder .choices .ans.yes{border-left:8px solid var(--green)}
+.ladder .choices .ans.no{border-left:8px solid var(--clay)}
+.sofar,.whole{margin:0 0 16px}
+.sofar .ans,.whole .ans{margin-top:12px; padding-top:0; border-top:0}
+.ans{display:none; margin-top:16px; padding-top:16px; border-top:2px solid var(--rule)}
+.ans.open{display:block}
+table{border-collapse:collapse; width:100%; margin:0 0 16px; font-size:16.5px}
+th,td{border:2px solid var(--rule); padding:9px 11px; text-align:left; vertical-align:top}
+th{background:#EFE9DA; font-weight:700; font-size:15px; color:var(--teal-deep)}
+td.fill{background:#FBF9F3; min-width:100px}
+.exits{display:grid; gap:14px; grid-template-columns:1fr}
+@media(min-width:760px){.exits{grid-template-columns:repeat(3,1fr)}}
+.exit{border:2px solid var(--rule); border-radius:5px; padding:16px}
+.exit .tag{
+  font-family:'JetBrains Mono',monospace; font-size:12.5px; letter-spacing:.1em;
+  text-transform:uppercase; margin:0 0 8px; font-weight:700;
+}
+.exit.floor{border-top:6px solid var(--green)}
+.exit.floor .tag{color:var(--green)}
+.exit.middle{border-top:6px solid var(--ochre-line)}
+.exit.middle .tag{color:var(--ochre)}
+.exit.stretch{border-top:6px solid var(--clay)}
+.exit.stretch .tag{color:var(--clay)}
+details.teacher{
+  background:var(--card); border:2px solid var(--rule);
+  border-left:8px solid var(--clay); border-radius:6px;
+  padding:18px 22px; margin:0 0 20px;
+}
+details.teacher summary{
+  cursor:pointer; font-family:'Bricolage Grotesque','DM Sans',sans-serif;
+  font-weight:700; font-size:21px; color:var(--clay);
+}
+details.teacher[open] summary{margin-bottom:14px}
+.note{
+  font-size:16.5px; color:var(--ink-soft); border-left:4px solid var(--rule);
+  padding-left:14px; margin:0 0 14px;
+}
+.pager{
+  max-width:1080px; margin:0 auto; padding:8px 22px 34px;
+  display:flex; justify-content:space-between; gap:12px;
+  font-family:'JetBrains Mono',monospace; font-size:14px;
+}
+.pager a{
+  color:var(--teal); text-decoration:none; font-weight:700;
+  border:2px solid var(--rule); background:var(--card);
+  border-radius:4px; padding:10px 14px;
+}
+.pager a:hover{background:#EFE9DA}
+footer{
+  background:#EAE4D5; border-top:4px solid var(--teal); padding:22px 22px 36px;
+  font-size:15px; color:var(--ink-soft);
+}
+footer a{color:var(--teal); font-weight:700}
+a{color:var(--teal)}
+.toolbar{display:flex; gap:12px; flex-wrap:wrap; margin:0 0 20px}
+a.btn{
+  display:inline-block; font-family:'DM Sans',sans-serif; font-size:17px; font-weight:700;
+  background:var(--teal); color:#FFFDF7; text-decoration:none; border-radius:4px;
+  padding:12px 20px; border:2px solid var(--teal);
+}
+a.btn:hover{background:var(--teal-deep)}
+a.btn.quiet{background:var(--card); color:var(--teal)}
+a.btn.quiet:hover{background:#EFE9DA}
+.grid2{display:grid; gap:16px; grid-template-columns:1fr}
+@media(min-width:760px){.grid2{grid-template-columns:1fr 1fr}}
+.card{border:2px solid var(--rule); border-radius:5px; padding:16px; background:#FFFDF7}
+.card h3{margin-bottom:8px}
+.sessionlist{list-style:none; padding:0; margin:0}
+.sessionlist li{
+  border:2px solid var(--rule); border-left:8px solid var(--teal);
+  border-radius:5px; margin:0 0 12px; padding:14px 16px;
+  display:flex; gap:16px; align-items:flex-start; background:#FFFDF7;
+}
+.sessionlist .n{
+  font-family:'JetBrains Mono',monospace; font-size:24px; font-weight:700;
+  color:var(--teal); min-width:38px;
+}
+.sessionlist a{font-weight:700; text-decoration:none; font-size:19px}
+.sessionlist .meta{
+  font-family:'JetBrains Mono',monospace; font-size:13px; color:var(--ink-soft);
+  display:block; margin-top:4px;
+}
+.bonus{border-left-color:var(--clay)}
+.bonus .n{color:var(--clay)}
+.flag{
+  background:#F7E4E1; border:2px solid var(--clay); border-left:8px solid var(--clay);
+  border-radius:5px; padding:14px 16px; margin:0 0 18px; font-size:16.5px;
+  color:#3A1512;
+}
+.stamp{
+  border:3px dashed #BFB49A; border-radius:5px; padding:14px;
+  font-size:15px; min-height:100px; background:#FFFDF7;
+}
+.stampgrid{display:grid; gap:12px; grid-template-columns:1fr 1fr}
+@media(min-width:820px){.stampgrid{grid-template-columns:repeat(3,1fr)}}
+.stamp .no{
+  font-family:'JetBrains Mono',monospace; color:var(--ochre); font-size:12.5px;
+  letter-spacing:.1em; text-transform:uppercase; display:block; margin-bottom:6px;
+  font-weight:700;
+}
+@media (max-width:760px){
+  pre{font-size:15px}
+  /* a wide table scrolls inside itself instead of widening the page */
+  table{display:block; overflow-x:auto; max-width:100%}
+  table tbody{display:table; width:100%}
+}
+@media print{
+  body{background:#fff; font-size:11pt}
+  header.top{background:#fff; color:#111; border-bottom:3px solid #111}
+  header.top h1,header.top .sub,header.top .eyebrow,.pill b{color:#111}
+  .pill{border-color:#666}
+  footer,.pager,details.teacher{background:#fff}
+  section,.stamp,.card{background:#fff; break-inside:avoid}
+  .noprint,.toolbar{display:none}
+  a{color:#111}
+  /* printed code keeps its old size, so printed pages and PDFs do not reflow */
+  pre{font-size:15.5px}
+  pre.py{background:#fff; border:1px solid #999}
+}
+</style>
+
+<style>
+.picks{display:grid; gap:10px; grid-template-columns:1fr; margin:0 0 6px}
+@media(min-width:760px){.picks{grid-template-columns:1fr 1fr}}
+.picks a{display:block; border:2px solid var(--rule); border-left:8px solid var(--teal);
+  border-radius:5px; padding:10px 14px; background:#FFFDF7; text-decoration:none;
+  font-weight:700; font-size:19px}
+.picks a:hover{background:#EFE9DA}
+.picks a span{display:block; font-family:'JetBrains Mono',monospace; font-size:13px;
+  color:var(--ink-soft); font-weight:700; margin-top:2px}
+section.project{border-left:8px solid var(--teal)}
+.fold{margin:0 0 12px}
+.fold > button.rev{display:block; width:100%; text-align:left; font-size:19px; padding:14px 18px}
+.fold > .ans{border-top:0; padding-top:0; margin-top:14px}
+.fold .inner{margin:0 0 16px}
+.chg{border:2px solid var(--rule); border-left:6px solid var(--ochre-line); border-radius:5px;
+  padding:16px 18px 4px; margin:0 0 16px; background:#FFFDF7}
+.chg .lbl{font-family:'JetBrains Mono',monospace; font-size:13px; letter-spacing:.08em;
+  text-transform:uppercase; color:var(--ochre); font-weight:700; margin:0 0 6px}
+.chg pre{margin:0 0 12px}
+pre.prompt{white-space:pre-wrap; overflow-wrap:anywhere; background:#FFFFFF; color:var(--ink);
+  border-left:6px solid var(--teal); font-family:'DM Sans',system-ui,sans-serif;
+  font-size:18px; line-height:1.55}
+button.copy{font-family:'DM Sans',sans-serif; font-size:16px; font-weight:700;
+  background:var(--card); color:var(--teal); border:2px solid var(--teal); border-radius:4px;
+  padding:9px 16px; cursor:pointer; margin:0 0 14px}
+button.copy:hover{background:#EFE9DA}
+@media (max-width:760px){
+  main{padding:22px 16px 8px} header.top{padding:24px 16px 20px} section{padding:18px 16px}
+  pre.prompt{font-size:16px}
+}
+@media print{
+  button.copy,button.rev{display:none} .ans{display:block}
+}
+</style>
+<script>
+/* Copy a program or a prompt. The page is shown inside another site's frame, where the
+   newer clipboard call can be refused, so there is an older way to fall back on. */
+document.addEventListener('click', function(e){
+  var b = e.target.closest('button.copy');
+  if(!b) return;
+  var src = document.getElementById(b.getAttribute('data-copy'));
+  if(!src) return;
+  var text = src.textContent.replace(/\s+$/, '') + '\n';
+  var label = b.getAttribute('data-label');
+  function say(ok){
+    b.textContent = ok ? 'Copied' : 'Could not copy. Select the text and copy it yourself.';
+    setTimeout(function(){ b.textContent = label; }, 2500);
+  }
+  function oldWay(){
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '0';
+    ta.style.left = '-9999px';
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (err) { ok = false; }
+    document.body.removeChild(ta);
+    say(ok);
+  }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(function(){ say(true); }, oldWay);
+  } else {
+    oldWay();
+  }
+});
+</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><p class="eyebrow">Beyond Vibe Coding &middot; Beginner &middot; Showcase session</p><h1>Showcase: every project, finished</h1><p class="sub">The whole program for every project from sessions 1 to 12. Pick one, change it, and show it to your family.</p><div class="dates"><span class="pill"><b>Monday section</b> Date to be decided</span><span class="pill"><b>Friday section</b> Date to be decided</span><span class="pill"><b>Length</b> 90 minutes</span><span class="pill"><b>Projects</b> 13</span></div></div></header><main><div class="wrap"><section><h2>How to use this page</h2><p>Every project you built in sessions 1 to 12 is on this page as a finished program. Your job today is to take one of them and change it, so that the program you show your family is your own.</p><ol><li>Pick one project from the list below.</li><li>Open <b>1. Show the whole program</b>. Copy the program into a new file in VS Code and run it, so you know it works before you change it.</li><li>Open <b>2. Show where you can change it</b>. Each change names the line to find and what to type. Make one change, then run the program.</li><li>For a bigger change, open <b>3. Show a prompt for Gemini</b>.</li><li>Practise showing your program. The last part of this page says how.</li></ol></section><section><h2>Pick a project</h2><div class="picks"><a href="#p01">The rider card<span>Session 1 &middot; runs in the terminal</span></a><a href="#p02">The ride operator<span>Session 2 &middot; runs in the terminal</span></a><a href="#p03">The ride log<span>Session 3 &middot; runs in the terminal</span></a><a href="#p04">Rock paper scissors, first to three<span>Session 4 &middot; runs in the terminal</span></a><a href="#p05">Three functions: total, tallest, average<span>Session 5 &middot; runs in the terminal</span></a><a href="#p06">A Mondrian made of rectangles<span>Session 6 &middot; opens a window</span></a><a href="#p07">A poster made of lines<span>Session 7 &middot; opens a window</span></a><a href="#p08">Hangman<span>Session 8 &middot; runs in the terminal</span></a><a href="#p09">Tic tac toe with names<span>Session 9 &middot; runs in the terminal</span></a><a href="#p10">The message analyser<span>Session 10 &middot; runs in the terminal</span></a><a href="#p11">The bouncing ball<span>Session 11 &middot; opens a window</span></a><a href="#p12">Coin grab<span>Session 12 &middot; opens a window</span></a><a href="#p13">Coin grab, the longer game<span>Session 12 &middot; opens a window &middot; three coins and a time limit</span></a></div></section><section class="hinge" id="gemini"><h2>Working with Gemini</h2><p>Gemini can write code that does not run, and code that you cannot read. You are the one who shows the program, so you need to be able to say what every line in it does. The prompt under each project asks Gemini to change as little as it can, to mark every line it adds or changes with the comment <code># NEW</code>, and to explain each of those lines.</p><ol><li>Ask for one change at a time.</li><li>Paste your own program under the prompt, the way it is in your file right now. In VS Code, click in your program, select all of it, and copy it.</li><li>Read every line marked <code># NEW</code>, and the sentence Gemini wrote about it, before you run anything.</li><li>Copy the program Gemini gave you into your file, in place of the old program, and run it.</li><li>If the new program does not work and you cannot fix it, copy the whole program from this page again and start over.</li></ol><h3>If you cannot say what a line does</h3><p>Send this, with the line pasted under it.</p><button class="copy" type="button" data-copy="ask-explain" data-label="Copy the prompt">Copy the prompt</button><pre class="prompt" id="ask-explain">I do not understand this line of the program you gave me. Explain it again in simpler words, and say what would happen if the line was not there.
+
+The line:</pre><h3>If the program stops with an error</h3><p>Send this, with the whole error message from the terminal pasted under it.</p><button class="copy" type="button" data-copy="ask-error" data-label="Copy the prompt">Copy the prompt</button><pre class="prompt" id="ask-error">When I run the program you gave me, I get the error below. Fix only what causes the error. Give me the whole program back, put the comment # NEW at the end of every line you change, and tell me in one sentence what was wrong.
+
+The error:</pre></section><section class="project" id="p01"><p class="chunk-no">Session 1 &middot; runs in the terminal</p><h2>The rider card</h2><p>The program asks a rider three questions: a name, a height, and a number of tickets. Then it prints two sentences that use the answers.</p><div class="fold"><button class="rev" data-target="p01-key" aria-controls="p01-key" aria-expanded="false" data-show="1. Show the whole program" data-hide="1. Hide the whole program">1. Show the whole program</button><div class="ans" id="p01-key"><p>Copy the program into a new file in VS Code. Save the file as <code>Jonathan_session01.py</code>, with your own first name in place of Jonathan. Run it before you change anything.</p><button class="copy" type="button" data-copy="p01-code" data-label="Copy the program">Copy the program</button><div id="p01-code"><pre class="py"><code><span class="hv">name</span> = <span class="hf">input</span>(<span class="hq">"Rider name: "</span>)
+<span class="hv">height</span> = <span class="hf">input</span>(<span class="hq">"Height in inches: "</span>)
+<span class="hv">height</span> = <span class="hc">int</span>(<span class="hv">height</span>)
+<span class="hv">tickets</span> = <span class="hf">input</span>(<span class="hq">"How many tickets: "</span>)
+<span class="hv">tickets</span> = <span class="hc">int</span>(<span class="hv">tickets</span>)
+<span class="hf">print</span>(<span class="hs">f</span><span class="hq">"</span><span class="hs">{</span><span class="hv">name</span><span class="hs">}</span><span class="hq"> is </span><span class="hs">{</span><span class="hv">height</span><span class="hs">}</span><span class="hq"> inches tall and has </span><span class="hs">{</span><span class="hv">tickets</span><span class="hs">}</span><span class="hq"> tickets."</span>)
+<span class="hv">tickets</span> = <span class="hv">tickets</span> + <span class="hd">1</span>
+<span class="hf">print</span>(<span class="hs">f</span><span class="hq">"With one more, </span><span class="hs">{</span><span class="hv">name</span><span class="hs">}</span><span class="hq"> has </span><span class="hs">{</span><span class="hv">tickets</span><span class="hs">}</span><span class="hq"> tickets."</span>)</code></pre></div><div class="inner"><button class="rev" data-target="p01-run" aria-controls="p01-run" aria-expanded="false" data-show="Show one run of the program" data-hide="Hide the run">Show one run of the program</button><div class="ans" id="p01-run"><p class="outlabel">What one run prints</p><pre class="out">Rider name: Ada
+Height in inches: 52
+How many tickets: 3
+Ada is 52 inches tall and has 3 tickets.
+With one more, Ada has 4 tickets.</pre></div></div></div></div><div class="fold"><button class="rev" data-target="p01-chg" aria-controls="p01-chg" aria-expanded="false" data-show="2. Show where you can change it" data-hide="2. Hide where you can change it">2. Show where you can change it</button><div class="ans" id="p01-chg"><p>Make one change, then run the program. One change per run: if the program stops working, you know which change did it.</p><div class="chg"><p class="lbl">Change 1</p><h3>Ask a question in your own words</h3><p>Find this line:</p><pre class="py"><code><span class="hv">name</span> = <span class="hf">input</span>(<span class="hq">"Rider name: "</span>)</code></pre><p>Type this line in its place:</p><pre class="py"><code><span class="hv">name</span> = <span class="hf">input</span>(<span class="hq">"What is your name? "</span>)</code></pre><p><b>What changes:</b> The first question now reads <code>What is your name?</code> The answer still goes into the variable <code>name</code>, so the other lines work as before. Keep the space before the closing quote mark. Without it, the typed answer touches the question.</p></div><div class="chg"><p class="lbl">Change 2</p><h3>Give five more tickets</h3><p>Find this line:</p><pre class="py"><code><span class="hv">tickets</span> = <span class="hv">tickets</span> + <span class="hd">1</span></code></pre><p>Type this line in its place:</p><pre class="py"><code><span class="hv">tickets</span> = <span class="hv">tickets</span> + <span class="hd">5</span></code></pre><p>Find this line:</p><pre class="py"><code><span class="hf">print</span>(<span class="hs">f</span><span class="hq">"With one more, </span><span class="hs">{</span><span class="hv">name</span><span class="hs">}</span><span class="hq"> has </span><span class="hs">{</span><span class="hv">tickets</span><span class="hs">}</span><span class="hq"> tickets."</span>)</code></pre><p>Type this line in its place:</p><pre class="py"><code><span class="hf">print</span>(<span class="hs">f</span><span class="hq">"With five more, </span><span class="hs">{</span><span class="hv">name</span><span class="hs">}</span><span class="hq"> has </span><span class="hs">{</span><span class="hv">tickets</span><span class="hs">}</span><span class="hq"> tickets."</span>)</code></pre><p><b>What changes:</b> Two lines change, because the number 1 is in the arithmetic and the word <code>one</code> is in the sentence. If the rider types 3 tickets, the last line says the rider has 8.</p></div><div class="chg"><p class="lbl">Change 3</p><h3>Ask a fourth question</h3><p>Find this line:</p><pre class="py"><code><span class="hv">tickets</span> = <span class="hc">int</span>(<span class="hv">tickets</span>)</code></pre><p>Add this line under it:</p><pre class="py"><code><span class="hv">ride</span> = <span class="hf">input</span>(<span class="hq">"Which ride do you want? "</span>)</code></pre><p>Add this line at the end of the program, at the left edge:</p><pre class="py"><code><span class="hf">print</span>(<span class="hs">f</span><span class="hq">"</span><span class="hs">{</span><span class="hv">name</span><span class="hs">}</span><span class="hq"> wants to go on </span><span class="hs">{</span><span class="hv">ride</span><span class="hs">}</span><span class="hq">."</span>)</code></pre><p><b>What changes:</b> The new variable <code>ride</code> holds the answer to the fourth question. The new last line prints it in a sentence.</p></div></div></div><div class="fold"><button class="rev" data-target="p01-ask" aria-controls="p01-ask" aria-expanded="false" data-show="3. Show a prompt for Gemini" data-hide="3. Hide the prompt for Gemini">3. Show a prompt for Gemini</button><div class="ans" id="p01-ask"><p>Use this for a change that needs new lines you do not know how to write. Copy the prompt and paste it into Gemini. In place of <code>____</code>, type the one thing you want to change. Then paste your whole program under the last line of the prompt, <code>My program:</code>, and send it.</p><button class="copy" type="button" data-copy="p01-prompt" data-label="Copy the prompt">Copy the prompt</button><pre class="prompt" id="p01-prompt">I am learning Python in a beginner class. My program is below. It asks a rider for a name, a height, and a number of tickets, and prints two sentences about the rider.
+
+I want to change one thing: ____
+
+Rules for your answer:
+1. Give me my whole program back with the change in it.
+2. Put the comment # NEW at the end of every line you add or change.
+3. Change as few lines as you can. Leave all the other lines as they are.
+4. Use only the kinds of lines my program already has. Do not use break, continue, while True, try, class, lambda, or global, and do not import anything new.
+5. After the program, explain each # NEW line in one short sentence that a fifth grader can read.
+
+My program:</pre><p><b>Ideas for the blank:</b></p><ul><li>ask for the rider's age too, and print how old the rider will be in 10 years</li><li>print the rider's answers as a card, with a line of stars above it and below it</li><li>ask how many friends are coming, and print how many tickets the group needs</li></ul><p>When Gemini answers, read every line marked <code># NEW</code> before you run anything. The steps are in <a href="#gemini">Working with Gemini</a> near the top of this page.</p></div></div></section><section class="project" id="p02"><p class="chunk-no">Session 2 &middot; runs in the terminal</p><h2>The ride operator</h2><p>The program asks for a rider's height, then asks if the rider has a ticket. It keeps asking about the ticket until the answer is yes or no. Then a gate, the <code>if</code>, <code>elif</code>, and <code>else</code> lines, prints one of three messages.</p><div class="fold"><button class="rev" data-target="p02-key" aria-controls="p02-key" aria-expanded="false" data-show="1. Show the whole program" data-hide="1. Hide the whole program">1. Show the whole program</button><div class="ans" id="p02-key"><p>Copy the program into a new file in VS Code. Save the file as <code>Jonathan_session02.py</code>, with your own first name in place of Jonathan. Run it before you change anything.</p><button class="copy" type="button" data-copy="p02-code" data-label="Copy the program">Copy the program</button><div id="p02-code"><pre class="py"><code><span class="hv">height</span> = <span class="hf">input</span>(<span class="hq">"Height in inches: "</span>)
+<span class="hv">height</span> = <span class="hc">int</span>(<span class="hv">height</span>)
+<span class="hv">ticket</span> = <span class="hq">""</span>
+<span class="hk">while</span> <span class="hv">ticket</span> != <span class="hq">"yes"</span> <span class="hs">and</span> <span class="hv">ticket</span> != <span class="hq">"no"</span>:
+<span class="ig">    </span><span class="hv">ticket</span> = <span class="hf">input</span>(<span class="hq">"Do you have a ticket? Type yes or no: "</span>)
+<span class="hk">if</span> <span class="hv">height</span> &gt; <span class="hd">48</span> <span class="hs">and</span> <span class="hv">ticket</span> == <span class="hq">"yes"</span>:
+<span class="ig">    </span><span class="hf">print</span>(<span class="hq">"Cleared to ride."</span>)
+<span class="hk">elif</span> <span class="hv">height</span> == <span class="hd">48</span>:
+<span class="ig">    </span><span class="hf">print</span>(<span class="hq">"Exactly 48. Ask staff."</span>)
+<span class="hk">else</span>:
+<span class="ig">    </span><span class="hf">print</span>(<span class="hq">"Not cleared to ride."</span>)</code></pre></div><div class="inner"><button class="rev" data-target="p02-run" aria-controls="p02-run" aria-expanded="false" data-show="Show one run of the program" data-hide="Hide the run">Show one run of the program</button><div class="ans" id="p02-run"><p class="outlabel">What one run prints</p><pre class="out">Height in inches: 48
+Do you have a ticket? Type yes or no: maybe
+Do you have a ticket? Type yes or no: yes
+Exactly 48. Ask staff.</pre></div></div></div></div><div class="fold"><button class="rev" data-target="p02-chg" aria-controls="p02-chg" aria-expanded="false" data-show="2. Show where you can change it" data-hide="2. Hide where you can change it">2. Show where you can change it</button><div class="ans" id="p02-chg"><p>Make one change, then run the program. One change per run: if the program stops working, you know which change did it.</p><div class="chg"><p class="lbl">Change 1</p><h3>Change the height the ride needs</h3><p>Find this line:</p><pre class="py"><code><span class="hk">if</span> <span class="hv">height</span> &gt; <span class="hd">48</span> <span class="hs">and</span> <span class="hv">ticket</span> == <span class="hq">"yes"</span>:</code></pre><p>Type this line in its place:</p><pre class="py"><code><span class="hk">if</span> <span class="hv">height</span> &gt; <span class="hd">54</span> <span class="hs">and</span> <span class="hv">ticket</span> == <span class="hq">"yes"</span>:</code></pre><p>Find this line:</p><pre class="py"><code><span class="hk">elif</span> <span class="hv">height</span> == <span class="hd">48</span>:</code></pre><p>Type this line in its place:</p><pre class="py"><code><span class="hk">elif</span> <span class="hv">height</span> == <span class="hd">54</span>:</code></pre><p>Find this line:</p><pre class="py"><code><span class="ig">    </span><span class="hf">print</span>(<span class="hq">"Exactly 48. Ask staff."</span>)</code></pre><p>Type this line in its place:</p><pre class="py"><code><span class="ig">    </span><span class="hf">print</span>(<span class="hq">"Exactly 54. Ask staff."</span>)</code></pre><p><b>What changes:</b> The number 48 is in three lines: two comparisons and one message. Change all three. If you change only the first line, a rider who is exactly 54 inches tall is told <code>Not cleared to ride.</code></p></div><div class="chg"><p class="lbl">Change 2</p><h3>Change what the program says</h3><p>Find this line:</p><pre class="py"><code><span class="ig">    </span><span class="hf">print</span>(<span class="hq">"Cleared to ride."</span>)</code></pre><p>Type this line in its place:</p><pre class="py"><code><span class="ig">    </span><span class="hf">print</span>(<span class="hq">"You are cleared. Enjoy the ride!"</span>)</code></pre><p><b>What changes:</b> Only the words inside the quote marks change. The gate makes the same comparisons as before.</p></div><div class="chg"><p class="lbl">Change 3</p><h3>Add a fourth message</h3><p>Find this line:</p><pre class="py"><code><span class="ig">    </span><span class="hf">print</span>(<span class="hq">"Exactly 48. Ask staff."</span>)</code></pre><p>Add these lines under it:</p><pre class="py"><code><span class="hk">elif</span> <span class="hv">height</span> &lt; <span class="hd">36</span>:
+<span class="ig">    </span><span class="hf">print</span>(<span class="hq">"Try the small rides first."</span>)</code></pre><p><b>What changes:</b> The new <code>elif</code> starts at the left edge, in line with <code>if</code> and <code>else</code>. Its <code>print</code> is one indentation level in. A rider who is 30 inches tall now gets the new message. A rider who is 40 inches tall still gets <code>Not cleared to ride.</code></p></div></div></div><div class="fold"><button class="rev" data-target="p02-ask" aria-controls="p02-ask" aria-expanded="false" data-show="3. Show a prompt for Gemini" data-hide="3. Hide the prompt for Gemini">3. Show a prompt for Gemini</button><div class="ans" id="p02-ask"><p>Use this for a change that needs new lines you do not know how to write. Copy the prompt and paste it into Gemini. In place of <code>____</code>, type the one thing you want to change. Then paste your whole program under the last line of the prompt, <code>My program:</code>, and send it.</p><button class="copy" type="button" data-copy="p02-prompt" data-label="Copy the prompt">Copy the prompt</button><pre class="prompt" id="p02-prompt">I am learning Python in a beginner class. My program is below. It asks for a rider's height and whether the rider has a ticket, and prints whether the rider is cleared to ride.
+
+I want to change one thing: ____
+
+Rules for your answer:
+1. Give me my whole program back with the change in it.
+2. Put the comment # NEW at the end of every line you add or change.
+3. Change as few lines as you can. Leave all the other lines as they are.
+4. Use only the kinds of lines my program already has. Do not use break, continue, while True, try, class, lambda, or global, and do not import anything new.
+5. After the program, explain each # NEW line in one short sentence that a fifth grader can read.
+
+My program:</pre><p><b>Ideas for the blank:</b></p><ul><li>ask for the rider's age too, and only clear riders who are 8 or older</li><li>ask the same questions for three riders, one after another</li><li>when a rider is too short, print how many more inches the rider needs</li></ul><p>When Gemini answers, read every line marked <code># NEW</code> before you run anything. The steps are in <a href="#gemini">Working with Gemini</a> near the top of this page.</p></div></div></section><section class="project" id="p03"><p class="chunk-no">Session 3 &middot; runs in the terminal</p><h2>The ride log</h2><p>The program has a list of eight rider heights. A <code>for</code> loop goes through the list once. It counts the riders taller than 48 inches and finds the tallest and the shortest. The last two lines check the answers with <code>max</code>, <code>min</code>, <code>len</code>, and <code>sum</code>.</p><div class="fold"><button class="rev" data-target="p03-key" aria-controls="p03-key" aria-expanded="false" data-show="1. Show the whole program" data-hide="1. Hide the whole program">1. Show the whole program</button><div class="ans" id="p03-key"><p>Copy the program into a new file in VS Code. Save the file as <code>Jonathan_session03.py</code>, with your own first name in place of Jonathan. Run it before you change anything.</p><button class="copy" type="button" data-copy="p03-code" data-label="Copy the program">Copy the program</button><div id="p03-code"><pre class="py"><code><span class="hv">heights</span> = [<span class="hd">52</span>, <span class="hd">47</span>, <span class="hd">61</span>, <span class="hd">44</span>, <span class="hd">58</span>, <span class="hd">49</span>, <span class="hd">39</span>, <span class="hd">55</span>]
+<span class="hv">cleared</span> = <span class="hd">0</span>
+<span class="hv">tallest</span> = <span class="hd">0</span>
+<span class="hv">shortest</span> = <span class="hv">heights</span>[<span class="hd">0</span>]
+<span class="hk">for</span> <span class="hv">h</span> <span class="hs">in</span> <span class="hv">heights</span>:
+<span class="ig">    </span><span class="hk">if</span> <span class="hv">h</span> &gt; <span class="hd">48</span>:
+<span class="ig">    </span><span class="ig">    </span><span class="hv">cleared</span> = <span class="hv">cleared</span> + <span class="hd">1</span>
+<span class="ig">    </span><span class="hk">if</span> <span class="hv">h</span> &gt; <span class="hv">tallest</span>:
+<span class="ig">    </span><span class="ig">    </span><span class="hv">tallest</span> = <span class="hv">h</span>
+<span class="ig">    </span><span class="hk">if</span> <span class="hv">h</span> &lt; <span class="hv">shortest</span>:
+<span class="ig">    </span><span class="ig">    </span><span class="hv">shortest</span> = <span class="hv">h</span>
+<span class="hf">print</span>(<span class="hs">f</span><span class="hq">"</span><span class="hs">{</span><span class="hv">cleared</span><span class="hs">}</span><span class="hq"> of </span><span class="hs">{</span><span class="hf">len</span>(<span class="hv">heights</span>)<span class="hs">}</span><span class="hq"> riders cleared."</span>)
+<span class="hf">print</span>(<span class="hs">f</span><span class="hq">"Tallest </span><span class="hs">{</span><span class="hv">tallest</span><span class="hs">}</span><span class="hq">, shortest </span><span class="hs">{</span><span class="hv">shortest</span><span class="hs">}</span><span class="hq">."</span>)
+<span class="hf">print</span>(<span class="hs">f</span><span class="hq">"max says </span><span class="hs">{</span><span class="hf">max</span>(<span class="hv">heights</span>)<span class="hs">}</span><span class="hq"> and min says </span><span class="hs">{</span><span class="hf">min</span>(<span class="hv">heights</span>)<span class="hs">}</span><span class="hq">"</span>)
+<span class="hf">print</span>(<span class="hs">f</span><span class="hq">"len says </span><span class="hs">{</span><span class="hf">len</span>(<span class="hv">heights</span>)<span class="hs">}</span><span class="hq"> and sum says </span><span class="hs">{</span><span class="hf">sum</span>(<span class="hv">heights</span>)<span class="hs">}</span><span class="hq">"</span>)</code></pre></div><div class="inner"><button class="rev" data-target="p03-run" aria-controls="p03-run" aria-expanded="false" data-show="Show one run of the program" data-hide="Hide the run">Show one run of the program</button><div class="ans" id="p03-run"><p class="outlabel">What one run prints</p><pre class="out">5 of 8 riders cleared.
+Tallest 61, shortest 39.
+max says 61 and min says 39
+len says 8 and sum says 405</pre></div></div></div></div><div class="fold"><button class="rev" data-target="p03-chg" aria-controls="p03-chg" aria-expanded="false" data-show="2. Show where you can change it" data-hide="2. Hide where you can change it">2. Show where you can change it</button><div class="ans" id="p03-chg"><p>Make one change, then run the program. One change per run: if the program stops working, you know which change did it.</p><div class="chg"><p class="lbl">Change 1</p><h3>Use your own list of heights</h3><p>Find this line:</p><pre class="py"><code><span class="hv">heights</span> = [<span class="hd">52</span>, <span class="hd">47</span>, <span class="hd">61</span>, <span class="hd">44</span>, <span class="hd">58</span>, <span class="hd">49</span>, <span class="hd">39</span>, <span class="hd">55</span>]</code></pre><p>Type this line in its place:</p><pre class="py"><code><span class="hv">heights</span> = [<span class="hd">50</span>, <span class="hd">63</span>, <span class="hd">41</span>, <span class="hd">57</span>, <span class="hd">48</span>, <span class="hd">66</span>]</code></pre><p><b>What changes:</b> The list can be any length. The program never says 8. It asks <code>len(heights)</code> how many heights there are. With these six heights the first line printed is <code>4 of 6 riders cleared.</code></p></div><div class="chg"><p class="lbl">Change 2</p><h3>Change the height the ride needs</h3><p>Find this line:</p><pre class="py"><code><span class="ig">    </span><span class="hk">if</span> <span class="hv">h</span> &gt; <span class="hd">48</span>:</code></pre><p>Type this line in its place:</p><pre class="py"><code><span class="ig">    </span><span class="hk">if</span> <span class="hv">h</span> &gt; <span class="hd">54</span>:</code></pre><p><b>What changes:</b> With the list of eight heights, the count goes down from 5 to 3, because only 61, 58, and 55 are greater than 54.</p></div><div class="chg"><p class="lbl">Change 3</p><h3>Print the average height</h3><p>Add this line at the end of the program, at the left edge:</p><pre class="py"><code><span class="hf">print</span>(<span class="hs">f</span><span class="hq">"The average height is </span><span class="hs">{</span><span class="hf">sum</span>(<span class="hv">heights</span>) / <span class="hf">len</span>(<span class="hv">heights</span>)<span class="hs">}</span><span class="hq">."</span>)</code></pre><p><b>What changes:</b> <code>sum(heights)</code> is the total and <code>len(heights)</code> is how many heights there are. The total divided by how many is the average. With the list of eight heights it prints 50.625.</p></div></div></div><div class="fold"><button class="rev" data-target="p03-ask" aria-controls="p03-ask" aria-expanded="false" data-show="3. Show a prompt for Gemini" data-hide="3. Hide the prompt for Gemini">3. Show a prompt for Gemini</button><div class="ans" id="p03-ask"><p>Use this for a change that needs new lines you do not know how to write. Copy the prompt and paste it into Gemini. In place of <code>____</code>, type the one thing you want to change. Then paste your whole program under the last line of the prompt, <code>My program:</code>, and send it.</p><button class="copy" type="button" data-copy="p03-prompt" data-label="Copy the prompt">Copy the prompt</button><pre class="prompt" id="p03-prompt">I am learning Python in a beginner class. My program is below. It goes through a list of rider heights, counts how many are taller than 48 inches, and finds the tallest and the shortest.
+
+I want to change one thing: ____
+
+Rules for your answer:
+1. Give me my whole program back with the change in it.
+2. Put the comment # NEW at the end of every line you add or change.
+3. Change as few lines as you can. Leave all the other lines as they are.
+4. Use only the kinds of lines my program already has. Do not use break, continue, while True, try, class, lambda, or global, and do not import anything new.
+5. After the program, explain each # NEW line in one short sentence that a fifth grader can read.
+
+My program:</pre><p><b>Ideas for the blank:</b></p><ul><li>print one row of stars for each rider, one star for every 10 inches of height</li><li>also count how many riders are shorter than 45 inches</li><li>add a second list with eight names, and print each name next to its height</li></ul><p>When Gemini answers, read every line marked <code># NEW</code> before you run anything. The steps are in <a href="#gemini">Working with Gemini</a> near the top of this page.</p></div></div></section><section class="project" id="p04"><p class="chunk-no">Session 4 &middot; runs in the terminal</p><h2>Rock paper scissors, first to three</h2><p>You play rock paper scissors against the computer. The computer picks its move at random. The match goes on until you or the computer has won three rounds.</p><div class="fold"><button class="rev" data-target="p04-key" aria-controls="p04-key" aria-expanded="false" data-show="1. Show the whole program" data-hide="1. Hide the whole program">1. Show the whole program</button><div class="ans" id="p04-key"><p>Copy the program into a new file in VS Code. Save the file as <code>Jonathan_session04.py</code>, with your own first name in place of Jonathan. Run it before you change anything.</p><button class="copy" type="button" data-copy="p04-code" data-label="Copy the program">Copy the program</button><div id="p04-code"><pre class="py"><code><span class="hk">import</span> <span class="hc">random</span>
+
+<span class="hv">moves</span> = [<span class="hq">"rock"</span>, <span class="hq">"paper"</span>, <span class="hq">"scissors"</span>]
+<span class="hv">your_wins</span> = <span class="hd">0</span>
+<span class="hv">computer_wins</span> = <span class="hd">0</span>
+<span class="hv">ties</span> = <span class="hd">0</span>
+<span class="hv">round_number</span> = <span class="hd">0</span>
+
+<span class="hk">while</span> <span class="hv">your_wins</span> &lt; <span class="hd">3</span> <span class="hs">and</span> <span class="hv">computer_wins</span> &lt; <span class="hd">3</span>:
+<span class="ig">    </span><span class="hv">round_number</span> = <span class="hv">round_number</span> + <span class="hd">1</span>
+<span class="ig">    </span><span class="hf">print</span>(<span class="hs">f</span><span class="hq">"Round </span><span class="hs">{</span><span class="hv">round_number</span><span class="hs">}</span><span class="hq">"</span>)
+<span class="ig">    </span><span class="hv">computer</span> = <span class="hc">random</span>.<span class="hf">choice</span>(<span class="hv">moves</span>)
+<span class="ig">    </span><span class="hv">you</span> = <span class="hq">""</span>
+<span class="ig">    </span><span class="hk">while</span> <span class="hv">you</span> != <span class="hq">"rock"</span> <span class="hs">and</span> <span class="hv">you</span> != <span class="hq">"paper"</span> <span class="hs">and</span> <span class="hv">you</span> != <span class="hq">"scissors"</span>:
+<span class="ig">    </span><span class="ig">    </span><span class="hv">you</span> = <span class="hf">input</span>(<span class="hq">"rock, paper, or scissors: "</span>)
+<span class="ig">    </span><span class="hf">print</span>(<span class="hs">f</span><span class="hq">"You picked </span><span class="hs">{</span><span class="hv">you</span><span class="hs">}</span><span class="hq">. The computer picked </span><span class="hs">{</span><span class="hv">computer</span><span class="hs">}</span><span class="hq">."</span>)
+<span class="ig">    </span><span class="hk">if</span> <span class="hv">you</span> == <span class="hv">computer</span>:
+<span class="ig">    </span><span class="ig">    </span><span class="hf">print</span>(<span class="hq">"Tie."</span>)
+<span class="ig">    </span><span class="ig">    </span><span class="hv">ties</span> = <span class="hv">ties</span> + <span class="hd">1</span>
+<span class="ig">    </span><span class="hk">elif</span> <span class="hv">you</span> == <span class="hq">"rock"</span> <span class="hs">and</span> <span class="hv">computer</span> == <span class="hq">"scissors"</span>:
+<span class="ig">    </span><span class="ig">    </span><span class="hf">print</span>(<span class="hq">"You win."</span>)
+<span class="ig">    </span><span class="ig">    </span><span class="hv">your_wins</span> = <span class="hv">your_wins</span> + <span class="hd">1</span>
+<span class="ig">    </span><span class="hk">elif</span> <span class="hv">you</span> == <span class="hq">"paper"</span> <span class="hs">and</span> <span class="hv">computer</span> == <span class="hq">"rock"</span>:
+<span class="ig">    </span><span class="ig">    </span><span class="hf">print</span>(<span class="hq">"You win."</span>)
+<span class="ig">    </span><span class="ig">    </span><span class="hv">your_wins</span> = <span class="hv">your_wins</span> + <span class="hd">1</span>
+<span class="ig">    </span><span class="hk">elif</span> <span class="hv">you</span> == <span class="hq">"scissors"</span> <span class="hs">and</span> <span class="hv">computer</span> == <span class="hq">"paper"</span>:
+<span class="ig">    </span><span class="ig">    </span><span class="hf">print</span>(<span class="hq">"You win."</span>)
+<span class="ig">    </span><span class="ig">    </span><span class="hv">your_wins</span> = <span class="hv">your_wins</span> + <span class="hd">1</span>
+<span class="ig">    </span><span class="hk">else</span>:
+<span class="ig">    </span><span class="ig">    </span><span class="hf">print</span>(<span class="hq">"The computer wins."</span>)
+<span class="ig">    </span><span class="ig">    </span><span class="hv">computer_wins</span> = <span class="hv">computer_wins</span> + <span class="hd">1</span>
+<span class="ig">    </span><span class="hf">print</span>(<span class="hs">f</span><span class="hq">"Score: you </span><span class="hs">{</span><span class="hv">your_wins</span><span class="hs">}</span><span class="hq">, computer </span><span class="hs">{</span><span class="hv">computer_wins</span><span class="hs">}</span><span class="hq">, ties </span><span class="hs">{</span><span class="hv">ties</span><span class="hs">}</span><span class="hq">"</span>)
+
+<span class="hf">print</span>(<span class="hs">f</span><span class="hq">"Final score: you </span><span class="hs">{</span><span class="hv">your_wins</span><span class="hs">}</span><span class="hq">, computer </span><span class="hs">{</span><span class="hv">computer_wins</span><span class="hs">}</span><span class="hq">, ties </span><span class="hs">{</span><span class="hv">ties</span><span class="hs">}</span><span class="hq">"</span>)
+<span class="hf">print</span>(<span class="hs">f</span><span class="hq">"Rounds played: </span><span class="hs">{</span><span class="hv">round_number</span><span class="hs">}</span><span class="hq">"</span>)
+<span class="hk">if</span> <span class="hv">your_wins</span> &gt; <span class="hv">computer_wins</span>:
+<span class="ig">    </span><span class="hf">print</span>(<span class="hq">"You win the match."</span>)
+<span class="hk">else</span>:
+<span class="ig">    </span><span class="hf">print</span>(<span class="hq">"The computer wins the match."</span>)</code></pre></div><div class="inner"><button class="rev" data-target="p04-run" aria-controls="p04-run" aria-expanded="false" data-show="Show one run of the program" data-hide="Hide the run">Show one run of the program</button><div class="ans" id="p04-run"><p>The computer picks at random, so your run will be different.</p><p class="outlabel">What one run prints</p><pre class="out">Round 1
+rock, paper, or scissors: rock
+You picked rock. The computer picked scissors.
+You win.
+Score: you 1, computer 0, ties 0
+Round 2
+rock, paper, or scissors: paper
+You picked paper. The computer picked paper.
+Tie.
+Score: you 1, computer 0, ties 1
+Round 3
+rock, paper, or scissors: scissors
+You picked scissors. The computer picked rock.
+The computer wins.
+Score: you 1, computer 1, ties 1
+Round 4
+rock, paper, or scissors: rock
+You picked rock. The computer picked scissors.
+You win.
+Score: you 2, computer 1, ties 1
+Round 5
+rock, paper, or scissors: paper
+You picked paper. The computer picked paper.
+Tie.
+Score: you 2, computer 1, ties 2
+Round 6
+rock, paper, or scissors: scissors
+You picked scissors. The computer picked rock.
+The computer wins.
+Score: you 2, computer 2, ties 2
+Round 7
+rock, paper, or scissors: rock
+You picked rock. The computer picked paper.
+The computer wins.
+Score: you 2, computer 3, ties 2
+Final score: you 2, computer 3, ties 2
+Rounds played: 7
+The computer wins the match.</pre></div></div></div></div><div class="fold"><button class="rev" data-target="p04-chg" aria-controls="p04-chg" aria-expanded="false" data-show="2. Show where you can change it" data-hide="2. Hide where you can change it">2. Show where you can change it</button><div class="ans" id="p04-chg"><p>Make one change, then run the program. One change per run: if the program stops working, you know which change did it.</p><div class="chg"><p class="lbl">Change 1</p><h3>Play first to five</h3><p>Find this line:</p><pre class="py"><code><span class="hk">while</span> <span class="hv">your_wins</span> &lt; <span class="hd">3</span> <span class="hs">and</span> <span class="hv">computer_wins</span> &lt; <span class="hd">3</span>:</code></pre><p>Type this line in its place:</p><pre class="py"><code><span class="hk">while</span> <span class="hv">your_wins</span> &lt; <span class="hd">5</span> <span class="hs">and</span> <span class="hv">computer_wins</span> &lt; <span class="hd">5</span>:</code></pre><p><b>What changes:</b> The match now ends when one side has won five rounds. Change both 3s. If you change only one, the match can still end when the other side has won three.</p></div><div class="chg"><p class="lbl">Change 2</p><h3>Change what the program says</h3><p>Find this line:</p><pre class="py"><code><span class="ig">    </span><span class="ig">    </span><span class="hf">print</span>(<span class="hq">"The computer wins."</span>)</code></pre><p>Type this line in its place:</p><pre class="py"><code><span class="ig">    </span><span class="ig">    </span><span class="hf">print</span>(<span class="hq">"The computer wins this round. Try again!"</span>)</code></pre><p><b>What changes:</b> Only the words inside the quote marks change. There is a different line near the end, <code>The computer wins the match.</code> Leave that one as it is.</p></div><div class="chg"><p class="lbl">Change 3</p><h3>Add a line to the end of the match</h3><p>Find this line:</p><pre class="py"><code><span class="hf">print</span>(<span class="hs">f</span><span class="hq">"Rounds played: </span><span class="hs">{</span><span class="hv">round_number</span><span class="hs">}</span><span class="hq">"</span>)</code></pre><p>Add this line under it:</p><pre class="py"><code><span class="hf">print</span>(<span class="hs">f</span><span class="hq">"You won </span><span class="hs">{</span><span class="hv">your_wins</span><span class="hs">}</span><span class="hq"> of </span><span class="hs">{</span><span class="hv">round_number</span><span class="hs">}</span><span class="hq"> rounds."</span>)</code></pre><p><b>What changes:</b> The new line uses two variables the program already keeps: <code>your_wins</code> and <code>round_number</code>. It starts at the left edge, so it runs once, after the match is over.</p></div></div></div><div class="fold"><button class="rev" data-target="p04-ask" aria-controls="p04-ask" aria-expanded="false" data-show="3. Show a prompt for Gemini" data-hide="3. Hide the prompt for Gemini">3. Show a prompt for Gemini</button><div class="ans" id="p04-ask"><p>Use this for a change that needs new lines you do not know how to write. Copy the prompt and paste it into Gemini. In place of <code>____</code>, type the one thing you want to change. Then paste your whole program under the last line of the prompt, <code>My program:</code>, and send it.</p><button class="copy" type="button" data-copy="p04-prompt" data-label="Copy the prompt">Copy the prompt</button><pre class="prompt" id="p04-prompt">I am learning Python in a beginner class. My program is below. It is a rock paper scissors game in the terminal. I play against the computer until one of us has won three rounds.
+
+I want to change one thing: ____
+
+Rules for your answer:
+1. Give me my whole program back with the change in it.
+2. Put the comment # NEW at the end of every line you add or change.
+3. Change as few lines as you can. Leave all the other lines as they are.
+4. Use only the kinds of lines my program already has. Do not use break, continue, while True, try, class, lambda, or global, and do not import anything new.
+5. After the program, explain each # NEW line in one short sentence that a fifth grader can read.
+
+My program:</pre><p><b>Ideas for the blank:</b></p><ul><li>add two more moves, lizard and Spock</li><li>ask for my name at the start, and use my name in the score line</li><li>when a match ends, ask if I want to play another match</li></ul><p>When Gemini answers, read every line marked <code># NEW</code> before you run anything. The steps are in <a href="#gemini">Working with Gemini</a> near the top of this page.</p></div></div></section><section class="project" id="p05"><p class="chunk-no">Session 5 &middot; runs in the terminal</p><h2>Three functions: total, tallest, average</h2><p>The program has three functions. Each one takes a list of numbers and returns one answer: the total, the tallest, or the average. The last three lines call the functions and print what they return.</p><div class="fold"><button class="rev" data-target="p05-key" aria-controls="p05-key" aria-expanded="false" data-show="1. Show the whole program" data-hide="1. Hide the whole program">1. Show the whole program</button><div class="ans" id="p05-key"><p>Copy the program into a new file in VS Code. Save the file as <code>Jonathan_session05.py</code>, with your own first name in place of Jonathan. Run it before you change anything.</p><button class="copy" type="button" data-copy="p05-code" data-label="Copy the program">Copy the program</button><div id="p05-code"><pre class="py"><code><span class="hs">def</span> <span class="hf">total_of</span>(<span class="hv">numbers</span>):
+<span class="ig">    </span><span class="hv">total</span> = <span class="hd">0</span>
+<span class="ig">    </span><span class="hk">for</span> <span class="hv">n</span> <span class="hs">in</span> <span class="hv">numbers</span>:
+<span class="ig">    </span><span class="ig">    </span><span class="hv">total</span> = <span class="hv">total</span> + <span class="hv">n</span>
+<span class="ig">    </span><span class="hk">return</span> <span class="hv">total</span>
+
+<span class="hs">def</span> <span class="hf">tallest_of</span>(<span class="hv">numbers</span>):
+<span class="ig">    </span><span class="hv">tallest</span> = <span class="hd">0</span>
+<span class="ig">    </span><span class="hk">for</span> <span class="hv">n</span> <span class="hs">in</span> <span class="hv">numbers</span>:
+<span class="ig">    </span><span class="ig">    </span><span class="hk">if</span> <span class="hv">n</span> &gt; <span class="hv">tallest</span>:
+<span class="ig">    </span><span class="ig">    </span><span class="ig">    </span><span class="hv">tallest</span> = <span class="hv">n</span>
+<span class="ig">    </span><span class="hk">return</span> <span class="hv">tallest</span>
+
+<span class="hs">def</span> <span class="hf">average_of</span>(<span class="hv">numbers</span>):
+<span class="ig">    </span><span class="hv">total</span> = <span class="hf">total_of</span>(<span class="hv">numbers</span>)
+<span class="ig">    </span><span class="hk">return</span> <span class="hv">total</span> / <span class="hf">len</span>(<span class="hv">numbers</span>)
+
+<span class="hv">heights</span> = [<span class="hd">52</span>, <span class="hd">47</span>, <span class="hd">61</span>, <span class="hd">44</span>, <span class="hd">58</span>]
+<span class="hf">print</span>(<span class="hs">f</span><span class="hq">"total_of says </span><span class="hs">{</span><span class="hf">total_of</span>(<span class="hv">heights</span>)<span class="hs">}</span><span class="hq">, sum says </span><span class="hs">{</span><span class="hf">sum</span>(<span class="hv">heights</span>)<span class="hs">}</span><span class="hq">"</span>)
+<span class="hf">print</span>(<span class="hs">f</span><span class="hq">"tallest_of says </span><span class="hs">{</span><span class="hf">tallest_of</span>(<span class="hv">heights</span>)<span class="hs">}</span><span class="hq">, max says </span><span class="hs">{</span><span class="hf">max</span>(<span class="hv">heights</span>)<span class="hs">}</span><span class="hq">"</span>)
+<span class="hf">print</span>(<span class="hs">f</span><span class="hq">"average_of says </span><span class="hs">{</span><span class="hf">average_of</span>(<span class="hv">heights</span>)<span class="hs">}</span><span class="hq">"</span>)</code></pre></div><div class="inner"><button class="rev" data-target="p05-run" aria-controls="p05-run" aria-expanded="false" data-show="Show one run of the program" data-hide="Hide the run">Show one run of the program</button><div class="ans" id="p05-run"><p class="outlabel">What one run prints</p><pre class="out">total_of says 262, sum says 262
+tallest_of says 61, max says 61
+average_of says 52.4</pre></div></div></div></div><div class="fold"><button class="rev" data-target="p05-chg" aria-controls="p05-chg" aria-expanded="false" data-show="2. Show where you can change it" data-hide="2. Hide where you can change it">2. Show where you can change it</button><div class="ans" id="p05-chg"><p>Make one change, then run the program. One change per run: if the program stops working, you know which change did it.</p><div class="chg"><p class="lbl">Change 1</p><h3>Use your own list of numbers</h3><p>Find this line:</p><pre class="py"><code><span class="hv">heights</span> = [<span class="hd">52</span>, <span class="hd">47</span>, <span class="hd">61</span>, <span class="hd">44</span>, <span class="hd">58</span>]</code></pre><p>Type this line in its place:</p><pre class="py"><code><span class="hv">heights</span> = [<span class="hd">10</span>, <span class="hd">20</span>, <span class="hd">30</span>, <span class="hd">40</span>]</code></pre><p><b>What changes:</b> The functions work on any list of numbers. With this list the total is 100, the tallest is 40, and the average is 25.0.</p></div><div class="chg"><p class="lbl">Change 2</p><h3>Write a fourth function, shortest_of</h3><p>Find this line:</p><pre class="py"><code><span class="ig">    </span><span class="hk">return</span> <span class="hv">tallest</span></code></pre><p>Leave one empty line under it, then add these lines:</p><pre class="py"><code><span class="hs">def</span> <span class="hf">shortest_of</span>(<span class="hv">numbers</span>):
+<span class="ig">    </span><span class="hv">shortest</span> = <span class="hv">numbers</span>[<span class="hd">0</span>]
+<span class="ig">    </span><span class="hk">for</span> <span class="hv">n</span> <span class="hs">in</span> <span class="hv">numbers</span>:
+<span class="ig">    </span><span class="ig">    </span><span class="hk">if</span> <span class="hv">n</span> &lt; <span class="hv">shortest</span>:
+<span class="ig">    </span><span class="ig">    </span><span class="ig">    </span><span class="hv">shortest</span> = <span class="hv">n</span>
+<span class="ig">    </span><span class="hk">return</span> <span class="hv">shortest</span></code></pre><p>Add this line at the end of the program, at the left edge:</p><pre class="py"><code><span class="hf">print</span>(<span class="hs">f</span><span class="hq">"shortest_of says </span><span class="hs">{</span><span class="hf">shortest_of</span>(<span class="hv">heights</span>)<span class="hs">}</span><span class="hq">, min says </span><span class="hs">{</span><span class="hf">min</span>(<span class="hv">heights</span>)<span class="hs">}</span><span class="hq">"</span>)</code></pre><p><b>What changes:</b> <code>shortest_of</code> is <code>tallest_of</code> with two things changed. It starts from the first number in the list, <code>numbers[0]</code>, and its gate uses <code>&lt;</code> where <code>tallest_of</code> uses <code>&gt;</code>. The new <code>def</code> starts at the left edge, after the <code>return</code> line of <code>tallest_of</code>.</p></div><div class="chg"><p class="lbl">Change 3</p><h3>Round the average</h3><p>Find this line:</p><pre class="py"><code><span class="hf">print</span>(<span class="hs">f</span><span class="hq">"average_of says </span><span class="hs">{</span><span class="hf">average_of</span>(<span class="hv">heights</span>)<span class="hs">}</span><span class="hq">"</span>)</code></pre><p>Type this line in its place:</p><pre class="py"><code><span class="hf">print</span>(<span class="hs">f</span><span class="hq">"average_of says </span><span class="hs">{</span><span class="hf">round</span>(<span class="hf">average_of</span>(<span class="hv">heights</span>))<span class="hs">}</span><span class="hq">"</span>)</code></pre><p><b>What changes:</b> <code>round</code> gives the nearest whole number, so the line prints 52 where it printed 52.4.</p></div></div></div><div class="fold"><button class="rev" data-target="p05-ask" aria-controls="p05-ask" aria-expanded="false" data-show="3. Show a prompt for Gemini" data-hide="3. Hide the prompt for Gemini">3. Show a prompt for Gemini</button><div class="ans" id="p05-ask"><p>Use this for a change that needs new lines you do not know how to write. Copy the prompt and paste it into Gemini. In place of <code>____</code>, type the one thing you want to change. Then paste your whole program under the last line of the prompt, <code>My program:</code>, and send it.</p><button class="copy" type="button" data-copy="p05-prompt" data-label="Copy the prompt">Copy the prompt</button><pre class="prompt" id="p05-prompt">I am learning Python in a beginner class. My program is below. It has three functions that take a list of numbers and return the total, the tallest, and the average.
+
+I want to change one thing: ____
+
+Rules for your answer:
+1. Give me my whole program back with the change in it.
+2. Put the comment # NEW at the end of every line you add or change.
+3. Change as few lines as you can. Leave all the other lines as they are.
+4. Use only the kinds of lines my program already has. Do not use break, continue, while True, try, class, lambda, or global, and do not import anything new.
+5. After the program, explain each # NEW line in one short sentence that a fifth grader can read.
+
+My program:</pre><p><b>Ideas for the blank:</b></p><ul><li>add a function that returns how many numbers in the list are greater than the average</li><li>add a function that returns the tallest number minus the shortest number</li><li>ask me to type five heights, and use them in place of the list in the program</li></ul><p>When Gemini answers, read every line marked <code># NEW</code> before you run anything. The steps are in <a href="#gemini">Working with Gemini</a> near the top of this page.</p></div></div></section><section class="project" id="p06"><p class="chunk-no">Session 6 &middot; opens a window</p><h2>A Mondrian made of rectangles</h2><p>The program opens a window and draws a picture made of six tiles with thick black borders. One function, <code>tile</code>, draws each tile. The picture stays on screen until you close the window.</p><div class="fold"><button class="rev" data-target="p06-key" aria-controls="p06-key" aria-expanded="false" data-show="1. Show the whole program" data-hide="1. Hide the whole program">1. Show the whole program</button><div class="ans" id="p06-key"><p>Copy the program into a new file in VS Code. Save the file as <code>Jonathan_session06.py</code>, with your own first name in place of Jonathan. Run it before you change anything. Close the window with its own close button.</p><button class="copy" type="button" data-copy="p06-code" data-label="Copy the program">Copy the program</button><div id="p06-code"><pre class="py"><code><span class="hk">import</span> <span class="hc">pygame</span>
+
+<span class="hn">WIDTH</span> = <span class="hd">640</span>
+<span class="hn">HEIGHT</span> = <span class="hd">480</span>
+<span class="hn">WHITE</span> = (<span class="hd">255</span>, <span class="hd">255</span>, <span class="hd">255</span>)
+<span class="hn">BLACK</span> = (<span class="hd">0</span>, <span class="hd">0</span>, <span class="hd">0</span>)
+<span class="hn">RED</span> = (<span class="hd">220</span>, <span class="hd">38</span>, <span class="hd">38</span>)
+<span class="hn">BLUE</span> = (<span class="hd">37</span>, <span class="hd">99</span>, <span class="hd">235</span>)
+<span class="hn">YELLOW</span> = (<span class="hd">252</span>, <span class="hd">211</span>, <span class="hd">77</span>)
+<span class="hn">GREEN</span> = (<span class="hd">22</span>, <span class="hd">163</span>, <span class="hd">74</span>)
+
+<span class="hs">def</span> <span class="hf">tile</span>(<span class="hv">color</span>, <span class="hv">x</span>, <span class="hv">y</span>, <span class="hv">w</span>, <span class="hv">h</span>):
+<span class="ig">    </span><span class="hc">pygame</span>.<span class="hc">draw</span>.<span class="hf">rect</span>(<span class="hv">canvas</span>, <span class="hv">color</span>, (<span class="hv">x</span>, <span class="hv">y</span>, <span class="hv">w</span>, <span class="hv">h</span>))
+<span class="ig">    </span><span class="hc">pygame</span>.<span class="hc">draw</span>.<span class="hf">rect</span>(<span class="hv">canvas</span>, <span class="hn">BLACK</span>, (<span class="hv">x</span>, <span class="hv">y</span>, <span class="hv">w</span>, <span class="hv">h</span>), <span class="hd">10</span>)
+
+<span class="hc">pygame</span>.<span class="hf">init</span>()
+<span class="hv">screen</span> = <span class="hc">pygame</span>.<span class="hc">display</span>.<span class="hf">set_mode</span>((<span class="hn">WIDTH</span>, <span class="hn">HEIGHT</span>))
+<span class="hv">clock</span> = <span class="hc">pygame</span>.<span class="hc">time</span>.<span class="hc">Clock</span>()
+<span class="hv">canvas</span> = <span class="hc">pygame</span>.<span class="hc">Surface</span>((<span class="hn">WIDTH</span>, <span class="hn">HEIGHT</span>))
+<span class="hv">canvas</span>.<span class="hf">fill</span>(<span class="hn">WHITE</span>)
+
+<span class="hm"># ---- your drawing, done once ----</span>
+<span class="hf">tile</span>(<span class="hn">YELLOW</span>, <span class="hd">0</span>, <span class="hd">0</span>, <span class="hd">200</span>, <span class="hd">200</span>)
+<span class="hf">tile</span>(<span class="hn">WHITE</span>, <span class="hd">200</span>, <span class="hd">0</span>, <span class="hd">440</span>, <span class="hd">200</span>)
+<span class="hf">tile</span>(<span class="hn">WHITE</span>, <span class="hd">0</span>, <span class="hd">200</span>, <span class="hd">200</span>, <span class="hd">280</span>)
+<span class="hf">tile</span>(<span class="hn">RED</span>, <span class="hd">200</span>, <span class="hd">200</span>, <span class="hd">300</span>, <span class="hd">280</span>)
+<span class="hf">tile</span>(<span class="hn">GREEN</span>, <span class="hd">500</span>, <span class="hd">200</span>, <span class="hd">140</span>, <span class="hd">120</span>)
+<span class="hf">tile</span>(<span class="hn">BLUE</span>, <span class="hd">500</span>, <span class="hd">320</span>, <span class="hd">140</span>, <span class="hd">160</span>)
+<span class="hf">print</span>(<span class="hs">f</span><span class="hq">"right edges: </span><span class="hs">{</span><span class="hd">200</span> + <span class="hd">440</span><span class="hs">}</span><span class="hq"> and </span><span class="hs">{</span><span class="hd">500</span> + <span class="hd">140</span><span class="hs">}</span><span class="hq">"</span>)
+<span class="hf">print</span>(<span class="hs">f</span><span class="hq">"bottom edges: </span><span class="hs">{</span><span class="hd">200</span> + <span class="hd">280</span><span class="hs">}</span><span class="hq"> and </span><span class="hs">{</span><span class="hd">320</span> + <span class="hd">160</span><span class="hs">}</span><span class="hq">"</span>)
+
+<span class="hm"># ---- the window loop: hold the picture on screen until the window closes ----</span>
+<span class="hv">running</span> = <span class="hd">1</span>
+<span class="hk">while</span> <span class="hv">running</span>:
+<span class="ig">    </span><span class="hk">for</span> <span class="hv">event</span> <span class="hs">in</span> <span class="hc">pygame</span>.<span class="hc">event</span>.<span class="hf">get</span>():
+<span class="ig">    </span><span class="ig">    </span><span class="hk">if</span> <span class="hv">event</span>.<span class="hv">type</span> == <span class="hc">pygame</span>.<span class="hn">QUIT</span>:
+<span class="ig">    </span><span class="ig">    </span><span class="ig">    </span><span class="hv">running</span> = <span class="hd">0</span>
+<span class="ig">    </span><span class="hv">screen</span>.<span class="hf">blit</span>(<span class="hv">canvas</span>, (<span class="hd">0</span>, <span class="hd">0</span>))
+<span class="ig">    </span><span class="hc">pygame</span>.<span class="hc">display</span>.<span class="hf">flip</span>()
+<span class="ig">    </span><span class="hv">clock</span>.<span class="hf">tick</span>(<span class="hd">60</span>)
+
+<span class="hc">pygame</span>.<span class="hf">quit</span>()</code></pre></div><div class="inner"><button class="rev" data-target="p06-run" aria-controls="p06-run" aria-expanded="false" data-show="Show one run of the program" data-hide="Hide the run">Show one run of the program</button><div class="ans" id="p06-run"><p class="outlabel">What the terminal shows on one run</p><pre class="out">right edges: 640 and 640
+bottom edges: 480 and 480</pre></div></div></div></div><div class="fold"><button class="rev" data-target="p06-chg" aria-controls="p06-chg" aria-expanded="false" data-show="2. Show where you can change it" data-hide="2. Hide where you can change it">2. Show where you can change it</button><div class="ans" id="p06-chg"><p>Make one change, then run the program. One change per run: if the program stops working, you know which change did it.</p><div class="chg"><p class="lbl">Change 1</p><h3>Change the colour of a tile</h3><p>Find this line:</p><pre class="py"><code><span class="hf">tile</span>(<span class="hn">RED</span>, <span class="hd">200</span>, <span class="hd">200</span>, <span class="hd">300</span>, <span class="hd">280</span>)</code></pre><p>Type this line in its place:</p><pre class="py"><code><span class="hf">tile</span>(<span class="hn">BLUE</span>, <span class="hd">200</span>, <span class="hd">200</span>, <span class="hd">300</span>, <span class="hd">280</span>)</code></pre><p><b>What changes:</b> The first value in a call to <code>tile</code> is the colour. The other four values say where the tile starts and how big it is, so the tile stays where it was.</p></div><div class="chg"><p class="lbl">Change 2</p><h3>Make a colour of your own</h3><p>Find this line:</p><pre class="py"><code><span class="hn">GREEN</span> = (<span class="hd">22</span>, <span class="hd">163</span>, <span class="hd">74</span>)</code></pre><p>Add this line under it:</p><pre class="py"><code><span class="hn">PURPLE</span> = (<span class="hd">124</span>, <span class="hd">58</span>, <span class="hd">237</span>)</code></pre><p>Find this line:</p><pre class="py"><code><span class="hf">tile</span>(<span class="hn">YELLOW</span>, <span class="hd">0</span>, <span class="hd">0</span>, <span class="hd">200</span>, <span class="hd">200</span>)</code></pre><p>Type this line in its place:</p><pre class="py"><code><span class="hf">tile</span>(<span class="hn">PURPLE</span>, <span class="hd">0</span>, <span class="hd">0</span>, <span class="hd">200</span>, <span class="hd">200</span>)</code></pre><p><b>What changes:</b> A colour is three numbers from 0 to 255: how much red, how much green, and how much blue. Give your colour a name in capital letters next to the other colours, then use the name in a call.</p></div><div class="chg"><p class="lbl">Change 3</p><h3>Make the black borders thicker</h3><p>Find this line:</p><pre class="py"><code><span class="ig">    </span><span class="hc">pygame</span>.<span class="hc">draw</span>.<span class="hf">rect</span>(<span class="hv">canvas</span>, <span class="hn">BLACK</span>, (<span class="hv">x</span>, <span class="hv">y</span>, <span class="hv">w</span>, <span class="hv">h</span>), <span class="hd">10</span>)</code></pre><p>Type this line in its place:</p><pre class="py"><code><span class="ig">    </span><span class="hc">pygame</span>.<span class="hc">draw</span>.<span class="hf">rect</span>(<span class="hv">canvas</span>, <span class="hn">BLACK</span>, (<span class="hv">x</span>, <span class="hv">y</span>, <span class="hv">w</span>, <span class="hv">h</span>), <span class="hd">20</span>)</code></pre><p><b>What changes:</b> The last value on this line is how thick the border is. The line is inside the function <code>tile</code>, so this one change makes the border thicker on all six tiles.</p></div><div class="chg"><p class="lbl">Change 4</p><h3>Cut one tile into two</h3><p>Find this line:</p><pre class="py"><code><span class="hf">tile</span>(<span class="hn">WHITE</span>, <span class="hd">200</span>, <span class="hd">0</span>, <span class="hd">440</span>, <span class="hd">200</span>)</code></pre><p>Type these lines in its place:</p><pre class="py"><code><span class="hf">tile</span>(<span class="hn">WHITE</span>, <span class="hd">200</span>, <span class="hd">0</span>, <span class="hd">220</span>, <span class="hd">200</span>)
+<span class="hf">tile</span>(<span class="hn">BLUE</span>, <span class="hd">420</span>, <span class="hd">0</span>, <span class="hd">220</span>, <span class="hd">200</span>)</code></pre><p><b>What changes:</b> The old tile was 440 wide. The two new tiles are 220 wide each. The second one starts at 420, because 200 + 220 = 420, and its right edge is 420 + 220 = 640, the right edge of the window.</p></div></div></div><div class="fold"><button class="rev" data-target="p06-ask" aria-controls="p06-ask" aria-expanded="false" data-show="3. Show a prompt for Gemini" data-hide="3. Hide the prompt for Gemini">3. Show a prompt for Gemini</button><div class="ans" id="p06-ask"><p>Use this for a change that needs new lines you do not know how to write. Copy the prompt and paste it into Gemini. In place of <code>____</code>, type the one thing you want to change. Then paste your whole program under the last line of the prompt, <code>My program:</code>, and send it.</p><button class="copy" type="button" data-copy="p06-prompt" data-label="Copy the prompt">Copy the prompt</button><pre class="prompt" id="p06-prompt">I am learning Python in a beginner class. My program is below. It uses pygame to draw a picture made of coloured rectangles with black borders, in the style of the painter Mondrian.
+
+I want to change one thing: ____
+
+Rules for your answer:
+1. Give me my whole program back with the change in it.
+2. Put the comment # NEW at the end of every line you add or change.
+3. Change as few lines as you can. Leave all the other lines as they are.
+4. Use only the kinds of lines my program already has. Do not use break, continue, while True, try, class, lambda, or global, and do not import anything new.
+5. Keep the one loop that starts with while running: and print any words in the terminal. Do not use pygame.font.
+6. After the program, explain each # NEW line in one short sentence that a fifth grader can read.
+
+My program:</pre><p><b>Ideas for the blank:</b></p><ul><li>draw 4 rows of 4 tiles, and pick the colour of each tile at random</li><li>draw the first letter of my name with tiles</li><li>pick new colours at random every time I run the program</li></ul><p>When Gemini answers, read every line marked <code># NEW</code> before you run anything. The steps are in <a href="#gemini">Working with Gemini</a> near the top of this page.</p></div></div></section><section class="project" id="p07"><p class="chunk-no">Session 7 &middot; opens a window</p><h2>A poster made of lines</h2><p>The program opens a window and draws a poster with lines: a triangle, a square, a shape with five sides, and a hexagon in the four corners, and eight hexagons around the middle. The function <code>polygon</code> draws one shape, one side at a time.</p><div class="fold"><button class="rev" data-target="p07-key" aria-controls="p07-key" aria-expanded="false" data-show="1. Show the whole program" data-hide="1. Hide the whole program">1. Show the whole program</button><div class="ans" id="p07-key"><p>Copy the program into a new file in VS Code. Save the file as <code>Jonathan_session07.py</code>, with your own first name in place of Jonathan. Run it before you change anything. Close the window with its own close button.</p><button class="copy" type="button" data-copy="p07-code" data-label="Copy the program">Copy the program</button><div id="p07-code"><pre class="py"><code><span class="hk">import</span> <span class="hc">math</span>
+<span class="hk">import</span> <span class="hc">pygame</span>
+
+<span class="hn">WIDTH</span> = <span class="hd">640</span>
+<span class="hn">HEIGHT</span> = <span class="hd">480</span>
+<span class="hn">BG</span> = (<span class="hd">27</span>, <span class="hd">41</span>, <span class="hd">81</span>)
+<span class="hn">RED</span> = (<span class="hd">220</span>, <span class="hd">38</span>, <span class="hd">38</span>)
+<span class="hn">YELLOW</span> = (<span class="hd">252</span>, <span class="hd">211</span>, <span class="hd">77</span>)
+<span class="hn">CREAM</span> = (<span class="hd">248</span>, <span class="hd">250</span>, <span class="hd">252</span>)
+
+<span class="hs">def</span> <span class="hf">step_end</span>(<span class="hv">x</span>, <span class="hv">y</span>, <span class="hv">heading</span>, <span class="hv">length</span>):
+<span class="ig">    </span><span class="hv">end_x</span> = <span class="hv">x</span> + <span class="hv">length</span> * <span class="hc">math</span>.<span class="hf">cos</span>(<span class="hc">math</span>.<span class="hf">radians</span>(<span class="hv">heading</span>))
+<span class="ig">    </span><span class="hv">end_y</span> = <span class="hv">y</span> + <span class="hv">length</span> * <span class="hc">math</span>.<span class="hf">sin</span>(<span class="hc">math</span>.<span class="hf">radians</span>(<span class="hv">heading</span>))
+<span class="ig">    </span><span class="hk">return</span> <span class="hv">end_x</span>, <span class="hv">end_y</span>
+
+<span class="hs">def</span> <span class="hf">polygon</span>(<span class="hv">canvas</span>, <span class="hv">color</span>, <span class="hv">x</span>, <span class="hv">y</span>, <span class="hv">heading</span>, <span class="hv">sides</span>, <span class="hv">length</span>):
+<span class="ig">    </span><span class="hv">turn</span> = <span class="hd">360</span> / <span class="hv">sides</span>
+<span class="ig">    </span><span class="hk">for</span> <span class="hv">i</span> <span class="hs">in</span> <span class="hc">range</span>(<span class="hv">sides</span>):
+<span class="ig">    </span><span class="ig">    </span><span class="hv">end_x</span>, <span class="hv">end_y</span> = <span class="hf">step_end</span>(<span class="hv">x</span>, <span class="hv">y</span>, <span class="hv">heading</span>, <span class="hv">length</span>)
+<span class="ig">    </span><span class="ig">    </span><span class="hc">pygame</span>.<span class="hc">draw</span>.<span class="hf">line</span>(<span class="hv">canvas</span>, <span class="hv">color</span>, (<span class="hv">x</span>, <span class="hv">y</span>), (<span class="hv">end_x</span>, <span class="hv">end_y</span>), <span class="hd">3</span>)
+<span class="ig">    </span><span class="ig">    </span><span class="hv">x</span> = <span class="hv">end_x</span>
+<span class="ig">    </span><span class="ig">    </span><span class="hv">y</span> = <span class="hv">end_y</span>
+<span class="ig">    </span><span class="ig">    </span><span class="hv">heading</span> = <span class="hv">heading</span> + <span class="hv">turn</span>
+<span class="ig">    </span><span class="hk">return</span> <span class="hv">x</span>, <span class="hv">y</span>, <span class="hv">heading</span>
+
+<span class="hc">pygame</span>.<span class="hf">init</span>()
+<span class="hv">screen</span> = <span class="hc">pygame</span>.<span class="hc">display</span>.<span class="hf">set_mode</span>((<span class="hn">WIDTH</span>, <span class="hn">HEIGHT</span>))
+<span class="hv">clock</span> = <span class="hc">pygame</span>.<span class="hc">time</span>.<span class="hc">Clock</span>()
+<span class="hv">canvas</span> = <span class="hc">pygame</span>.<span class="hc">Surface</span>((<span class="hn">WIDTH</span>, <span class="hn">HEIGHT</span>))
+<span class="hv">canvas</span>.<span class="hf">fill</span>(<span class="hn">BG</span>)
+
+<span class="hm"># ---- your drawing, done once ----</span>
+<span class="hv">colors</span> = [<span class="hn">RED</span>, <span class="hn">YELLOW</span>, <span class="hn">CREAM</span>]
+<span class="hf">polygon</span>(<span class="hv">canvas</span>, <span class="hv">colors</span>[<span class="hd">0</span> % <span class="hd">3</span>], <span class="hd">60</span>, <span class="hd">40</span>, <span class="hd">0</span>, <span class="hd">3</span>, <span class="hd">90</span>)
+<span class="hf">polygon</span>(<span class="hv">canvas</span>, <span class="hv">colors</span>[<span class="hd">1</span> % <span class="hd">3</span>], <span class="hd">500</span>, <span class="hd">40</span>, <span class="hd">0</span>, <span class="hd">4</span>, <span class="hd">80</span>)
+<span class="hf">polygon</span>(<span class="hv">canvas</span>, <span class="hv">colors</span>[<span class="hd">2</span> % <span class="hd">3</span>], <span class="hd">70</span>, <span class="hd">330</span>, <span class="hd">0</span>, <span class="hd">5</span>, <span class="hd">60</span>)
+<span class="hf">polygon</span>(<span class="hv">canvas</span>, <span class="hv">colors</span>[<span class="hd">3</span> % <span class="hd">3</span>], <span class="hd">515</span>, <span class="hd">330</span>, <span class="hd">0</span>, <span class="hd">6</span>, <span class="hd">50</span>)
+<span class="hk">for</span> <span class="hv">i</span> <span class="hs">in</span> <span class="hc">range</span>(<span class="hd">8</span>):
+<span class="ig">    </span><span class="hv">x</span>, <span class="hv">y</span>, <span class="hv">heading</span> = <span class="hf">polygon</span>(<span class="hv">canvas</span>, <span class="hv">colors</span>[<span class="hv">i</span> % <span class="hd">3</span>], <span class="hd">320</span>, <span class="hd">240</span>, <span class="hv">i</span> * <span class="hd">45</span>, <span class="hd">6</span>, <span class="hd">40</span>)
+<span class="hf">print</span>(<span class="hs">f</span><span class="hq">"The last hexagon finished at (</span><span class="hs">{</span><span class="hf">round</span>(<span class="hv">x</span>, <span class="hd">1</span>)<span class="hs">}</span><span class="hq">, </span><span class="hs">{</span><span class="hf">round</span>(<span class="hv">y</span>, <span class="hd">1</span>)<span class="hs">}</span><span class="hq">)."</span>)
+
+<span class="hm"># ---- the window loop: hold the picture on screen until the window closes ----</span>
+<span class="hv">running</span> = <span class="hd">1</span>
+<span class="hk">while</span> <span class="hv">running</span>:
+<span class="ig">    </span><span class="hk">for</span> <span class="hv">event</span> <span class="hs">in</span> <span class="hc">pygame</span>.<span class="hc">event</span>.<span class="hf">get</span>():
+<span class="ig">    </span><span class="ig">    </span><span class="hk">if</span> <span class="hv">event</span>.<span class="hv">type</span> == <span class="hc">pygame</span>.<span class="hn">QUIT</span>:
+<span class="ig">    </span><span class="ig">    </span><span class="ig">    </span><span class="hv">running</span> = <span class="hd">0</span>
+<span class="ig">    </span><span class="hv">screen</span>.<span class="hf">blit</span>(<span class="hv">canvas</span>, (<span class="hd">0</span>, <span class="hd">0</span>))
+<span class="ig">    </span><span class="hc">pygame</span>.<span class="hc">display</span>.<span class="hf">flip</span>()
+<span class="ig">    </span><span class="hv">clock</span>.<span class="hf">tick</span>(<span class="hd">60</span>)
+
+<span class="hc">pygame</span>.<span class="hf">quit</span>()</code></pre></div><div class="inner"><button class="rev" data-target="p07-run" aria-controls="p07-run" aria-expanded="false" data-show="Show one run of the program" data-hide="Hide the run">Show one run of the program</button><div class="ans" id="p07-run"><p class="outlabel">What the terminal shows on one run</p><pre class="out">The last hexagon finished at (320.0, 240.0).</pre></div></div></div></div><div class="fold"><button class="rev" data-target="p07-chg" aria-controls="p07-chg" aria-expanded="false" data-show="2. Show where you can change it" data-hide="2. Hide where you can change it">2. Show where you can change it</button><div class="ans" id="p07-chg"><p>Make one change, then run the program. One change per run: if the program stops working, you know which change did it.</p><div class="chg"><p class="lbl">Change 1</p><h3>Change the shape in a corner</h3><p>Find this line:</p><pre class="py"><code><span class="hf">polygon</span>(<span class="hv">canvas</span>, <span class="hv">colors</span>[<span class="hd">0</span> % <span class="hd">3</span>], <span class="hd">60</span>, <span class="hd">40</span>, <span class="hd">0</span>, <span class="hd">3</span>, <span class="hd">90</span>)</code></pre><p>Type this line in its place:</p><pre class="py"><code><span class="hf">polygon</span>(<span class="hv">canvas</span>, <span class="hv">colors</span>[<span class="hd">0</span> % <span class="hd">3</span>], <span class="hd">60</span>, <span class="hd">40</span>, <span class="hd">0</span>, <span class="hd">8</span>, <span class="hd">40</span>)</code></pre><p><b>What changes:</b> The last two values in a call to <code>polygon</code> are the number of sides and the length of each side. The triangle in the top left corner becomes a shape with 8 sides. A shape with more sides needs a shorter length, or it runs off the window.</p></div><div class="chg"><p class="lbl">Change 2</p><h3>Put twelve hexagons in the ring</h3><p>Find this line:</p><pre class="py"><code><span class="hk">for</span> <span class="hv">i</span> <span class="hs">in</span> <span class="hc">range</span>(<span class="hd">8</span>):</code></pre><p>Type this line in its place:</p><pre class="py"><code><span class="hk">for</span> <span class="hv">i</span> <span class="hs">in</span> <span class="hc">range</span>(<span class="hd">12</span>):</code></pre><p>Find this line:</p><pre class="py"><code><span class="ig">    </span><span class="hv">x</span>, <span class="hv">y</span>, <span class="hv">heading</span> = <span class="hf">polygon</span>(<span class="hv">canvas</span>, <span class="hv">colors</span>[<span class="hv">i</span> % <span class="hd">3</span>], <span class="hd">320</span>, <span class="hd">240</span>, <span class="hv">i</span> * <span class="hd">45</span>, <span class="hd">6</span>, <span class="hd">40</span>)</code></pre><p>Type this line in its place:</p><pre class="py"><code><span class="ig">    </span><span class="hv">x</span>, <span class="hv">y</span>, <span class="hv">heading</span> = <span class="hf">polygon</span>(<span class="hv">canvas</span>, <span class="hv">colors</span>[<span class="hv">i</span> % <span class="hd">3</span>], <span class="hd">320</span>, <span class="hd">240</span>, <span class="hv">i</span> * <span class="hd">30</span>, <span class="hd">6</span>, <span class="hd">40</span>)</code></pre><p><b>What changes:</b> Eight hexagons were 45 degrees apart, because 8 times 45 is 360. Twelve hexagons have to be 30 degrees apart, because 12 times 30 is 360. Change both numbers.</p></div><div class="chg"><p class="lbl">Change 3</p><h3>Change a colour in the list</h3><p>Find this line:</p><pre class="py"><code><span class="hn">CREAM</span> = (<span class="hd">248</span>, <span class="hd">250</span>, <span class="hd">252</span>)</code></pre><p>Add this line under it:</p><pre class="py"><code><span class="hn">GREEN</span> = (<span class="hd">22</span>, <span class="hd">163</span>, <span class="hd">74</span>)</code></pre><p>Find this line:</p><pre class="py"><code><span class="hv">colors</span> = [<span class="hn">RED</span>, <span class="hn">YELLOW</span>, <span class="hn">CREAM</span>]</code></pre><p>Type this line in its place:</p><pre class="py"><code><span class="hv">colors</span> = [<span class="hn">RED</span>, <span class="hn">YELLOW</span>, <span class="hn">GREEN</span>]</code></pre><p><b>What changes:</b> Keep three colours in the list. Each call picks its colour with <code>colors[i % 3]</code> or a line like it, and the 3 is the number of colours in the list.</p></div><div class="chg"><p class="lbl">Change 4</p><h3>Change the background</h3><p>Find this line:</p><pre class="py"><code><span class="hn">BG</span> = (<span class="hd">27</span>, <span class="hd">41</span>, <span class="hd">81</span>)</code></pre><p>Type this line in its place:</p><pre class="py"><code><span class="hn">BG</span> = (<span class="hd">0</span>, <span class="hd">0</span>, <span class="hd">0</span>)</code></pre><p><b>What changes:</b> All three numbers at 0 is black. <code>canvas.fill(BG)</code> paints the whole picture that colour before any shape is drawn.</p></div></div></div><div class="fold"><button class="rev" data-target="p07-ask" aria-controls="p07-ask" aria-expanded="false" data-show="3. Show a prompt for Gemini" data-hide="3. Hide the prompt for Gemini">3. Show a prompt for Gemini</button><div class="ans" id="p07-ask"><p>Use this for a change that needs new lines you do not know how to write. Copy the prompt and paste it into Gemini. In place of <code>____</code>, type the one thing you want to change. Then paste your whole program under the last line of the prompt, <code>My program:</code>, and send it.</p><button class="copy" type="button" data-copy="p07-prompt" data-label="Copy the prompt">Copy the prompt</button><pre class="prompt" id="p07-prompt">I am learning Python in a beginner class. My program is below. It uses pygame to draw a poster made of lines: four shapes in the corners and a ring of hexagons in the middle.
+
+I want to change one thing: ____
+
+Rules for your answer:
+1. Give me my whole program back with the change in it.
+2. Put the comment # NEW at the end of every line you add or change.
+3. Change as few lines as you can. Leave all the other lines as they are.
+4. Use only the kinds of lines my program already has. Do not use break, continue, while True, try, class, lambda, or global, and do not import anything new.
+5. Keep the one loop that starts with while running: and print any words in the terminal. Do not use pygame.font.
+6. After the program, explain each # NEW line in one short sentence that a fifth grader can read.
+
+My program:</pre><p><b>Ideas for the blank:</b></p><ul><li>draw a star with five points in the middle of the poster</li><li>make each hexagon in the ring a little bigger than the one before it</li><li>draw a row of ten small squares along the bottom, each in the next colour of the list</li></ul><p>When Gemini answers, read every line marked <code># NEW</code> before you run anything. The steps are in <a href="#gemini">Working with Gemini</a> near the top of this page.</p></div></div></section><section class="project" id="p08"><p class="chunk-no">Session 8 &middot; runs in the terminal</p><h2>Hangman</h2><p>A word guessing game. The secret word is shown as blanks, and each correct letter fills in its blanks. Each wrong letter is a miss and adds one part to the picture. After six misses the game is over.</p><div class="fold"><button class="rev" data-target="p08-key" aria-controls="p08-key" aria-expanded="false" data-show="1. Show the whole program" data-hide="1. Hide the whole program">1. Show the whole program</button><div class="ans" id="p08-key"><p>Copy the program into a new file in VS Code. Save the file as <code>Jonathan_session08.py</code>, with your own first name in place of Jonathan. Run it before you change anything.</p><button class="copy" type="button" data-copy="p08-code" data-label="Copy the program">Copy the program</button><div id="p08-code"><pre class="py"><code><span class="hs">def</span> <span class="hf">show</span>(<span class="hv">secret</span>, <span class="hv">guessed</span>):
+<span class="ig">    </span><span class="hv">shown</span> = <span class="hq">""</span>
+<span class="ig">    </span><span class="hk">for</span> <span class="hv">ch</span> <span class="hs">in</span> <span class="hv">secret</span>:
+<span class="ig">    </span><span class="ig">    </span><span class="hk">if</span> <span class="hv">ch</span> <span class="hs">in</span> <span class="hv">guessed</span>:
+<span class="ig">    </span><span class="ig">    </span><span class="ig">    </span><span class="hv">shown</span> = <span class="hv">shown</span> + <span class="hv">ch</span>
+<span class="ig">    </span><span class="ig">    </span><span class="hk">else</span>:
+<span class="ig">    </span><span class="ig">    </span><span class="ig">    </span><span class="hv">shown</span> = <span class="hv">shown</span> + <span class="hq">"_"</span>
+<span class="ig">    </span><span class="hk">return</span> <span class="hv">shown</span>
+
+<span class="hv">secret</span> = <span class="hq">"SPYGLASS"</span>
+<span class="hv">guessed</span> = <span class="hq">""</span>
+<span class="hv">misses</span> = <span class="hd">0</span>
+<span class="hv">stages</span> = [
+<span class="ig">    </span><span class="hq">"  +---+</span><span class="he">\n</span><span class="hq">      |</span><span class="he">\n</span><span class="hq">      |</span><span class="he">\n</span><span class="hq">      |</span><span class="he">\n</span><span class="hq">     ==="</span>,
+<span class="ig">    </span><span class="hq">"  +---+</span><span class="he">\n</span><span class="hq">  O   |</span><span class="he">\n</span><span class="hq">      |</span><span class="he">\n</span><span class="hq">      |</span><span class="he">\n</span><span class="hq">     ==="</span>,
+<span class="ig">    </span><span class="hq">"  +---+</span><span class="he">\n</span><span class="hq">  O   |</span><span class="he">\n</span><span class="hq">  |   |</span><span class="he">\n</span><span class="hq">      |</span><span class="he">\n</span><span class="hq">     ==="</span>,
+<span class="ig">    </span><span class="hq">"  +---+</span><span class="he">\n</span><span class="hq">  O   |</span><span class="he">\n</span><span class="hq"> -|   |</span><span class="he">\n</span><span class="hq">      |</span><span class="he">\n</span><span class="hq">     ==="</span>,
+<span class="ig">    </span><span class="hq">"  +---+</span><span class="he">\n</span><span class="hq">  O   |</span><span class="he">\n</span><span class="hq"> -|-  |</span><span class="he">\n</span><span class="hq">      |</span><span class="he">\n</span><span class="hq">     ==="</span>,
+<span class="ig">    </span><span class="hq">"  +---+</span><span class="he">\n</span><span class="hq">  O   |</span><span class="he">\n</span><span class="hq"> -|-  |</span><span class="he">\n</span><span class="hq"> |    |</span><span class="he">\n</span><span class="hq">     ==="</span>,
+<span class="ig">    </span><span class="hq">"  +---+</span><span class="he">\n</span><span class="hq">  O   |</span><span class="he">\n</span><span class="hq"> -|-  |</span><span class="he">\n</span><span class="hq"> | |  |</span><span class="he">\n</span><span class="hq">     ==="</span>,
+]
+<span class="hk">while</span> <span class="hv">misses</span> &lt; <span class="hd">6</span> <span class="hs">and</span> <span class="hf">show</span>(<span class="hv">secret</span>, <span class="hv">guessed</span>) != <span class="hv">secret</span>:
+<span class="ig">    </span><span class="hf">print</span>(<span class="hv">stages</span>[<span class="hv">misses</span>])
+<span class="ig">    </span><span class="hf">print</span>(<span class="hf">show</span>(<span class="hv">secret</span>, <span class="hv">guessed</span>))
+<span class="ig">    </span><span class="hf">print</span>(<span class="hs">f</span><span class="hq">"misses: </span><span class="hs">{</span><span class="hv">misses</span><span class="hs">}</span><span class="hq"> of 6"</span>)
+<span class="ig">    </span><span class="hv">guess</span> = <span class="hf">input</span>(<span class="hq">"Guess a letter: "</span>)
+<span class="ig">    </span><span class="hv">guess</span> = <span class="hv">guess</span>.<span class="hf">strip</span>().<span class="hf">upper</span>()
+<span class="ig">    </span><span class="hk">if</span> <span class="hv">guess</span> <span class="hs">in</span> <span class="hv">guessed</span>:
+<span class="ig">    </span><span class="ig">    </span><span class="hf">print</span>(<span class="hq">"You already tried that one."</span>)
+<span class="ig">    </span><span class="hk">elif</span> <span class="hv">guess</span> <span class="hs">in</span> <span class="hv">secret</span>:
+<span class="ig">    </span><span class="ig">    </span><span class="hv">guessed</span> = <span class="hv">guessed</span> + <span class="hv">guess</span>
+<span class="ig">    </span><span class="ig">    </span><span class="hf">print</span>(<span class="hq">"Yes."</span>)
+<span class="ig">    </span><span class="hk">else</span>:
+<span class="ig">    </span><span class="ig">    </span><span class="hv">guessed</span> = <span class="hv">guessed</span> + <span class="hv">guess</span>
+<span class="ig">    </span><span class="ig">    </span><span class="hv">misses</span> = <span class="hv">misses</span> + <span class="hd">1</span>
+<span class="ig">    </span><span class="ig">    </span><span class="hf">print</span>(<span class="hq">"No."</span>)
+
+<span class="hf">print</span>(<span class="hv">stages</span>[<span class="hv">misses</span>])
+<span class="hk">if</span> <span class="hf">show</span>(<span class="hv">secret</span>, <span class="hv">guessed</span>) == <span class="hv">secret</span>:
+<span class="ig">    </span><span class="hf">print</span>(<span class="hs">f</span><span class="hq">"You got it: </span><span class="hs">{</span><span class="hv">secret</span><span class="hs">}</span><span class="hq">"</span>)
+<span class="hk">else</span>:
+<span class="ig">    </span><span class="hf">print</span>(<span class="hs">f</span><span class="hq">"Out of misses. The word was </span><span class="hs">{</span><span class="hv">secret</span><span class="hs">}</span><span class="hq">."</span>)</code></pre></div><div class="inner"><button class="rev" data-target="p08-run" aria-controls="p08-run" aria-expanded="false" data-show="Show one run of the program" data-hide="Hide the run">Show one run of the program</button><div class="ans" id="p08-run"><p>In this run the player types six wrong letters, so every stage of the picture is printed.</p><p class="outlabel">What one run prints</p><pre class="out">  +---+
+      |
+      |
+      |
+     ===
+________
+misses: 0 of 6
+Guess a letter: q
+No.
+  +---+
+  O   |
+      |
+      |
+     ===
+________
+misses: 1 of 6
+Guess a letter: w
+No.
+  +---+
+  O   |
+  |   |
+      |
+     ===
+________
+misses: 2 of 6
+Guess a letter: e
+No.
+  +---+
+  O   |
+ -|   |
+      |
+     ===
+________
+misses: 3 of 6
+Guess a letter: r
+No.
+  +---+
+  O   |
+ -|-  |
+      |
+     ===
+________
+misses: 4 of 6
+Guess a letter: t
+No.
+  +---+
+  O   |
+ -|-  |
+ |    |
+     ===
+________
+misses: 5 of 6
+Guess a letter: z
+No.
+  +---+
+  O   |
+ -|-  |
+ | |  |
+     ===
+Out of misses. The word was SPYGLASS.</pre></div></div></div></div><div class="fold"><button class="rev" data-target="p08-chg" aria-controls="p08-chg" aria-expanded="false" data-show="2. Show where you can change it" data-hide="2. Hide where you can change it">2. Show where you can change it</button><div class="ans" id="p08-chg"><p>Make one change, then run the program. One change per run: if the program stops working, you know which change did it.</p><div class="chg"><p class="lbl">Change 1</p><h3>Change the secret word</h3><p>Find this line:</p><pre class="py"><code><span class="hv">secret</span> = <span class="hq">"SPYGLASS"</span></code></pre><p>Type this line in its place:</p><pre class="py"><code><span class="hv">secret</span> = <span class="hq">"ROBOTICS"</span></code></pre><p><b>What changes:</b> Type the word in capital letters. The program changes every guess to a capital letter before it makes a comparison, so a secret word in small letters can never be guessed.</p></div><div class="chg"><p class="lbl">Change 2</p><h3>Show the letters already tried</h3><p>Find this line:</p><pre class="py"><code><span class="ig">    </span><span class="hf">print</span>(<span class="hs">f</span><span class="hq">"misses: </span><span class="hs">{</span><span class="hv">misses</span><span class="hs">}</span><span class="hq"> of 6"</span>)</code></pre><p>Add this line under it:</p><pre class="py"><code><span class="ig">    </span><span class="hf">print</span>(<span class="hs">f</span><span class="hq">"letters tried: </span><span class="hs">{</span><span class="hv">guessed</span><span class="hs">}</span><span class="hq">"</span>)</code></pre><p><b>What changes:</b> <code>guessed</code> is the string that holds every letter tried so far, right or wrong. The new line is one indentation level in, like the line above it, so it runs on every turn.</p></div><div class="chg"><p class="lbl">Change 3</p><h3>Say more when a guess is right</h3><p>Find this line:</p><pre class="py"><code><span class="ig">    </span><span class="ig">    </span><span class="hf">print</span>(<span class="hq">"Yes."</span>)</code></pre><p>Type this line in its place:</p><pre class="py"><code><span class="ig">    </span><span class="ig">    </span><span class="hf">print</span>(<span class="hs">f</span><span class="hq">"Yes, </span><span class="hs">{</span><span class="hv">guess</span><span class="hs">}</span><span class="hq"> is in the word."</span>)</code></pre><p><b>What changes:</b> The line is now an f-string, so it can print the letter the player typed. The <code>f</code> goes before the first quote mark.</p></div></div></div><div class="fold"><button class="rev" data-target="p08-ask" aria-controls="p08-ask" aria-expanded="false" data-show="3. Show a prompt for Gemini" data-hide="3. Hide the prompt for Gemini">3. Show a prompt for Gemini</button><div class="ans" id="p08-ask"><p>Use this for a change that needs new lines you do not know how to write. Copy the prompt and paste it into Gemini. In place of <code>____</code>, type the one thing you want to change. Then paste your whole program under the last line of the prompt, <code>My program:</code>, and send it.</p><button class="copy" type="button" data-copy="p08-prompt" data-label="Copy the prompt">Copy the prompt</button><pre class="prompt" id="p08-prompt">I am learning Python in a beginner class. My program is below. It is a hangman game in the terminal, with a picture made of characters that grows with each miss.
+
+I want to change one thing: ____
+
+Rules for your answer:
+1. Give me my whole program back with the change in it.
+2. Put the comment # NEW at the end of every line you add or change.
+3. Change as few lines as you can. Leave all the other lines as they are.
+4. Use only the kinds of lines my program already has. Do not use break, continue, while True, try, class, lambda, or global, and do not import anything new.
+5. After the program, explain each # NEW line in one short sentence that a fifth grader can read.
+
+My program:</pre><p><b>Ideas for the blank:</b></p><ul><li>pick the secret word at random from a list of ten words</li><li>let the player pick easy or hard at the start: easy allows 6 misses and hard allows 3</li><li>on every turn, print the letters of the alphabet that have not been tried yet</li></ul><p>When Gemini answers, read every line marked <code># NEW</code> before you run anything. The steps are in <a href="#gemini">Working with Gemini</a> near the top of this page.</p></div></div></section><section class="project" id="p09"><p class="chunk-no">Session 9 &middot; runs in the terminal</p><h2>Tic tac toe with names</h2><p>A tic tac toe game for two players at one keyboard. The program asks for both names, shows the board, and takes turns. It stops when a player has three in a line or the board is full.</p><div class="fold"><button class="rev" data-target="p09-key" aria-controls="p09-key" aria-expanded="false" data-show="1. Show the whole program" data-hide="1. Hide the whole program">1. Show the whole program</button><div class="ans" id="p09-key"><p>Copy the program into a new file in VS Code. Save the file as <code>Jonathan_session09.py</code>, with your own first name in place of Jonathan. Run it before you change anything.</p><button class="copy" type="button" data-copy="p09-code" data-label="Copy the program">Copy the program</button><div id="p09-code"><pre class="py"><code><span class="hs">def</span> <span class="hf">show</span>(<span class="hv">board</span>):
+<span class="ig">    </span><span class="hf">print</span>(<span class="hs">f</span><span class="hq">" </span><span class="hs">{</span><span class="hv">board</span>[<span class="hd">0</span>]<span class="hs">}</span><span class="hq"> | </span><span class="hs">{</span><span class="hv">board</span>[<span class="hd">1</span>]<span class="hs">}</span><span class="hq"> | </span><span class="hs">{</span><span class="hv">board</span>[<span class="hd">2</span>]<span class="hs">}</span><span class="hq">"</span>)
+<span class="ig">    </span><span class="hf">print</span>(<span class="hq">"---+---+---"</span>)
+<span class="ig">    </span><span class="hf">print</span>(<span class="hs">f</span><span class="hq">" </span><span class="hs">{</span><span class="hv">board</span>[<span class="hd">3</span>]<span class="hs">}</span><span class="hq"> | </span><span class="hs">{</span><span class="hv">board</span>[<span class="hd">4</span>]<span class="hs">}</span><span class="hq"> | </span><span class="hs">{</span><span class="hv">board</span>[<span class="hd">5</span>]<span class="hs">}</span><span class="hq">"</span>)
+<span class="ig">    </span><span class="hf">print</span>(<span class="hq">"---+---+---"</span>)
+<span class="ig">    </span><span class="hf">print</span>(<span class="hs">f</span><span class="hq">" </span><span class="hs">{</span><span class="hv">board</span>[<span class="hd">6</span>]<span class="hs">}</span><span class="hq"> | </span><span class="hs">{</span><span class="hv">board</span>[<span class="hd">7</span>]<span class="hs">}</span><span class="hq"> | </span><span class="hs">{</span><span class="hv">board</span>[<span class="hd">8</span>]<span class="hs">}</span><span class="hq">"</span>)
+
+<span class="hs">def</span> <span class="hf">winner</span>(<span class="hv">board</span>):
+<span class="ig">    </span><span class="hk">if</span> <span class="hv">board</span>[<span class="hd">0</span>] == <span class="hv">board</span>[<span class="hd">1</span>] <span class="hs">and</span> <span class="hv">board</span>[<span class="hd">1</span>] == <span class="hv">board</span>[<span class="hd">2</span>]:
+<span class="ig">    </span><span class="ig">    </span><span class="hk">return</span> <span class="hv">board</span>[<span class="hd">0</span>]
+<span class="ig">    </span><span class="hk">elif</span> <span class="hv">board</span>[<span class="hd">3</span>] == <span class="hv">board</span>[<span class="hd">4</span>] <span class="hs">and</span> <span class="hv">board</span>[<span class="hd">4</span>] == <span class="hv">board</span>[<span class="hd">5</span>]:
+<span class="ig">    </span><span class="ig">    </span><span class="hk">return</span> <span class="hv">board</span>[<span class="hd">3</span>]
+<span class="ig">    </span><span class="hk">elif</span> <span class="hv">board</span>[<span class="hd">6</span>] == <span class="hv">board</span>[<span class="hd">7</span>] <span class="hs">and</span> <span class="hv">board</span>[<span class="hd">7</span>] == <span class="hv">board</span>[<span class="hd">8</span>]:
+<span class="ig">    </span><span class="ig">    </span><span class="hk">return</span> <span class="hv">board</span>[<span class="hd">6</span>]
+<span class="ig">    </span><span class="hk">elif</span> <span class="hv">board</span>[<span class="hd">0</span>] == <span class="hv">board</span>[<span class="hd">3</span>] <span class="hs">and</span> <span class="hv">board</span>[<span class="hd">3</span>] == <span class="hv">board</span>[<span class="hd">6</span>]:
+<span class="ig">    </span><span class="ig">    </span><span class="hk">return</span> <span class="hv">board</span>[<span class="hd">0</span>]
+<span class="ig">    </span><span class="hk">elif</span> <span class="hv">board</span>[<span class="hd">1</span>] == <span class="hv">board</span>[<span class="hd">4</span>] <span class="hs">and</span> <span class="hv">board</span>[<span class="hd">4</span>] == <span class="hv">board</span>[<span class="hd">7</span>]:
+<span class="ig">    </span><span class="ig">    </span><span class="hk">return</span> <span class="hv">board</span>[<span class="hd">1</span>]
+<span class="ig">    </span><span class="hk">elif</span> <span class="hv">board</span>[<span class="hd">2</span>] == <span class="hv">board</span>[<span class="hd">5</span>] <span class="hs">and</span> <span class="hv">board</span>[<span class="hd">5</span>] == <span class="hv">board</span>[<span class="hd">8</span>]:
+<span class="ig">    </span><span class="ig">    </span><span class="hk">return</span> <span class="hv">board</span>[<span class="hd">2</span>]
+<span class="ig">    </span><span class="hk">elif</span> <span class="hv">board</span>[<span class="hd">0</span>] == <span class="hv">board</span>[<span class="hd">4</span>] <span class="hs">and</span> <span class="hv">board</span>[<span class="hd">4</span>] == <span class="hv">board</span>[<span class="hd">8</span>]:
+<span class="ig">    </span><span class="ig">    </span><span class="hk">return</span> <span class="hv">board</span>[<span class="hd">0</span>]
+<span class="ig">    </span><span class="hk">elif</span> <span class="hv">board</span>[<span class="hd">2</span>] == <span class="hv">board</span>[<span class="hd">4</span>] <span class="hs">and</span> <span class="hv">board</span>[<span class="hd">4</span>] == <span class="hv">board</span>[<span class="hd">6</span>]:
+<span class="ig">    </span><span class="ig">    </span><span class="hk">return</span> <span class="hv">board</span>[<span class="hd">2</span>]
+<span class="ig">    </span><span class="hk">else</span>:
+<span class="ig">    </span><span class="ig">    </span><span class="hk">return</span> <span class="hq">""</span>
+
+<span class="hv">board</span> = [<span class="hq">"1"</span>, <span class="hq">"2"</span>, <span class="hq">"3"</span>, <span class="hq">"4"</span>, <span class="hq">"5"</span>, <span class="hq">"6"</span>, <span class="hq">"7"</span>, <span class="hq">"8"</span>, <span class="hq">"9"</span>]
+<span class="hv">marks</span> = [<span class="hq">"X"</span>, <span class="hq">"O"</span>]
+<span class="hv">name_x</span> = <span class="hf">input</span>(<span class="hq">"Who plays X? "</span>)
+<span class="hv">name_o</span> = <span class="hf">input</span>(<span class="hq">"Who plays O? "</span>)
+<span class="hv">names</span> = [<span class="hv">name_x</span>, <span class="hv">name_o</span>]
+<span class="hv">turns</span> = <span class="hd">0</span>
+<span class="hk">while</span> <span class="hv">turns</span> &lt; <span class="hd">9</span> <span class="hs">and</span> <span class="hf">winner</span>(<span class="hv">board</span>) == <span class="hq">""</span>:
+<span class="ig">    </span><span class="hf">show</span>(<span class="hv">board</span>)
+<span class="ig">    </span><span class="hv">player</span> = <span class="hv">marks</span>[<span class="hv">turns</span> % <span class="hd">2</span>]
+<span class="ig">    </span><span class="hv">name</span> = <span class="hv">names</span>[<span class="hv">turns</span> % <span class="hd">2</span>]
+<span class="ig">    </span><span class="hv">move</span> = <span class="hf">input</span>(<span class="hs">f</span><span class="hq">"</span><span class="hs">{</span><span class="hv">name</span><span class="hs">}</span><span class="hq"> (</span><span class="hs">{</span><span class="hv">player</span><span class="hs">}</span><span class="hq">), pick a square: "</span>)
+<span class="ig">    </span><span class="hk">if</span> <span class="hv">move</span> == <span class="hq">"X"</span> <span class="hs">or</span> <span class="hv">move</span> == <span class="hq">"O"</span>:
+<span class="ig">    </span><span class="ig">    </span><span class="hf">print</span>(<span class="hq">"Type the number of a square, not a mark."</span>)
+<span class="ig">    </span><span class="hk">elif</span> <span class="hv">move</span> <span class="hs">in</span> <span class="hv">board</span>:
+<span class="ig">    </span><span class="ig">    </span><span class="hv">spot</span> = <span class="hc">int</span>(<span class="hv">move</span>) - <span class="hd">1</span>
+<span class="ig">    </span><span class="ig">    </span><span class="hv">board</span>[<span class="hv">spot</span>] = <span class="hv">player</span>
+<span class="ig">    </span><span class="ig">    </span><span class="hv">turns</span> = <span class="hv">turns</span> + <span class="hd">1</span>
+<span class="ig">    </span><span class="hk">else</span>:
+<span class="ig">    </span><span class="ig">    </span><span class="hf">print</span>(<span class="hq">"That is not a free square. Try again."</span>)
+
+<span class="hf">show</span>(<span class="hv">board</span>)
+<span class="hk">if</span> <span class="hf">winner</span>(<span class="hv">board</span>) == <span class="hq">""</span>:
+<span class="ig">    </span><span class="hf">print</span>(<span class="hq">"Nobody wins. It is a draw."</span>)
+<span class="hk">elif</span> <span class="hf">winner</span>(<span class="hv">board</span>) == <span class="hq">"X"</span>:
+<span class="ig">    </span><span class="hf">print</span>(<span class="hs">f</span><span class="hq">"</span><span class="hs">{</span><span class="hv">names</span>[<span class="hd">0</span>]<span class="hs">}</span><span class="hq"> wins!"</span>)
+<span class="hk">else</span>:
+<span class="ig">    </span><span class="hf">print</span>(<span class="hs">f</span><span class="hq">"</span><span class="hs">{</span><span class="hv">names</span>[<span class="hd">1</span>]<span class="hs">}</span><span class="hq"> wins!"</span>)</code></pre></div><div class="inner"><button class="rev" data-target="p09-run" aria-controls="p09-run" aria-expanded="false" data-show="Show one run of the program" data-hide="Hide the run">Show one run of the program</button><div class="ans" id="p09-run"><p class="outlabel">What one run prints</p><pre class="out">Who plays X? Ada
+Who plays O? Grace
+ 1 | 2 | 3
+---+---+---
+ 4 | 5 | 6
+---+---+---
+ 7 | 8 | 9
+Ada (X), pick a square: 5
+ 1 | 2 | 3
+---+---+---
+ 4 | X | 6
+---+---+---
+ 7 | 8 | 9
+Grace (O), pick a square: 1
+ O | 2 | 3
+---+---+---
+ 4 | X | 6
+---+---+---
+ 7 | 8 | 9
+Ada (X), pick a square: 4
+ O | 2 | 3
+---+---+---
+ X | X | 6
+---+---+---
+ 7 | 8 | 9
+Grace (O), pick a square: 2
+ O | O | 3
+---+---+---
+ X | X | 6
+---+---+---
+ 7 | 8 | 9
+Ada (X), pick a square: 6
+ O | O | 3
+---+---+---
+ X | X | X
+---+---+---
+ 7 | 8 | 9
+Ada wins!</pre></div></div></div></div><div class="fold"><button class="rev" data-target="p09-chg" aria-controls="p09-chg" aria-expanded="false" data-show="2. Show where you can change it" data-hide="2. Hide where you can change it">2. Show where you can change it</button><div class="ans" id="p09-chg"><p>Make one change, then run the program. One change per run: if the program stops working, you know which change did it.</p><div class="chg"><p class="lbl">Change 1</p><h3>Change the marks</h3><p>Find this line:</p><pre class="py"><code><span class="hv">marks</span> = [<span class="hq">"X"</span>, <span class="hq">"O"</span>]</code></pre><p>Type this line in its place:</p><pre class="py"><code><span class="hv">marks</span> = [<span class="hq">"#"</span>, <span class="hq">"@"</span>]</code></pre><p>Find this line:</p><pre class="py"><code><span class="hv">name_x</span> = <span class="hf">input</span>(<span class="hq">"Who plays X? "</span>)</code></pre><p>Type this line in its place:</p><pre class="py"><code><span class="hv">name_x</span> = <span class="hf">input</span>(<span class="hq">"Who plays #? "</span>)</code></pre><p>Find this line:</p><pre class="py"><code><span class="hv">name_o</span> = <span class="hf">input</span>(<span class="hq">"Who plays O? "</span>)</code></pre><p>Type this line in its place:</p><pre class="py"><code><span class="hv">name_o</span> = <span class="hf">input</span>(<span class="hq">"Who plays @? "</span>)</code></pre><p>Find this line:</p><pre class="py"><code><span class="ig">    </span><span class="hk">if</span> <span class="hv">move</span> == <span class="hq">"X"</span> <span class="hs">or</span> <span class="hv">move</span> == <span class="hq">"O"</span>:</code></pre><p>Type this line in its place:</p><pre class="py"><code><span class="ig">    </span><span class="hk">if</span> <span class="hv">move</span> == <span class="hq">"#"</span> <span class="hs">or</span> <span class="hv">move</span> == <span class="hq">"@"</span>:</code></pre><p>Find this line:</p><pre class="py"><code><span class="hk">elif</span> <span class="hf">winner</span>(<span class="hv">board</span>) == <span class="hq">"X"</span>:</code></pre><p>Type this line in its place:</p><pre class="py"><code><span class="hk">elif</span> <span class="hf">winner</span>(<span class="hv">board</span>) == <span class="hq">"#"</span>:</code></pre><p><b>What changes:</b> The marks are written in five lines: the list, the two questions, the gate that refuses a typed mark, and the gate that names the winner. Change all five. Pick two characters that are not numbers, because the squares are numbers.</p></div><div class="chg"><p class="lbl">Change 2</p><h3>Print the turn number</h3><p>Find this line:</p><pre class="py"><code><span class="ig">    </span><span class="hv">name</span> = <span class="hv">names</span>[<span class="hv">turns</span> % <span class="hd">2</span>]</code></pre><p>Add this line under it:</p><pre class="py"><code><span class="ig">    </span><span class="hf">print</span>(<span class="hs">f</span><span class="hq">"Turn </span><span class="hs">{</span><span class="hv">turns</span> + <span class="hd">1</span><span class="hs">}</span><span class="hq"> of 9"</span>)</code></pre><p><b>What changes:</b> <code>turns</code> starts at 0, so the line adds 1 before it prints. The first turn prints <code>Turn 1 of 9</code>.</p></div><div class="chg"><p class="lbl">Change 3</p><h3>Change the message for a draw</h3><p>Find this line:</p><pre class="py"><code><span class="ig">    </span><span class="hf">print</span>(<span class="hq">"Nobody wins. It is a draw."</span>)</code></pre><p>Type this line in its place:</p><pre class="py"><code><span class="ig">    </span><span class="hf">print</span>(<span class="hq">"It is a draw. Play again!"</span>)</code></pre><p><b>What changes:</b> Only the words inside the quote marks change. To see the new message you have to play a game that fills the board with no three in a line.</p></div></div></div><div class="fold"><button class="rev" data-target="p09-ask" aria-controls="p09-ask" aria-expanded="false" data-show="3. Show a prompt for Gemini" data-hide="3. Hide the prompt for Gemini">3. Show a prompt for Gemini</button><div class="ans" id="p09-ask"><p>Use this for a change that needs new lines you do not know how to write. Copy the prompt and paste it into Gemini. In place of <code>____</code>, type the one thing you want to change. Then paste your whole program under the last line of the prompt, <code>My program:</code>, and send it.</p><button class="copy" type="button" data-copy="p09-prompt" data-label="Copy the prompt">Copy the prompt</button><pre class="prompt" id="p09-prompt">I am learning Python in a beginner class. My program is below. It is a tic tac toe game in the terminal for two players, and it uses the players' names.
+
+I want to change one thing: ____
+
+Rules for your answer:
+1. Give me my whole program back with the change in it.
+2. Put the comment # NEW at the end of every line you add or change.
+3. Change as few lines as you can. Leave all the other lines as they are.
+4. Use only the kinds of lines my program already has. Do not use break, continue, while True, try, class, lambda, or global, and do not import anything new.
+5. After the program, explain each # NEW line in one short sentence that a fifth grader can read.
+
+My program:</pre><p><b>Ideas for the blank:</b></p><ul><li>let one person play against the computer: the computer picks a free square at random</li><li>when a game ends, ask if the players want another game, and keep the score</li><li>let the players choose their own marks at the start</li></ul><p>When Gemini answers, read every line marked <code># NEW</code> before you run anything. The steps are in <a href="#gemini">Working with Gemini</a> near the top of this page.</p></div></div></section><section class="project" id="p10"><p class="chunk-no">Session 10 &middot; runs in the terminal</p><h2>The message analyser</h2><p>The program asks for a message and counts how many times each character is in it, using a dictionary. It prints a chart of stars, names the most common character, and then prints the message in a code.</p><div class="fold"><button class="rev" data-target="p10-key" aria-controls="p10-key" aria-expanded="false" data-show="1. Show the whole program" data-hide="1. Hide the whole program">1. Show the whole program</button><div class="ans" id="p10-key"><p>Copy the program into a new file in VS Code. Save the file as <code>Jonathan_session10.py</code>, with your own first name in place of Jonathan. Run it before you change anything.</p><button class="copy" type="button" data-copy="p10-code" data-label="Copy the program">Copy the program</button><div id="p10-code"><pre class="py"><code><span class="hs">def</span> <span class="hf">tally</span>(<span class="hv">text</span>):
+<span class="ig">    </span><span class="hv">counts</span> = {}
+<span class="ig">    </span><span class="hk">for</span> <span class="hv">ch</span> <span class="hs">in</span> <span class="hv">text</span>:
+<span class="ig">    </span><span class="ig">    </span><span class="hk">if</span> <span class="hv">ch</span> <span class="hs">in</span> <span class="hv">counts</span>:
+<span class="ig">    </span><span class="ig">    </span><span class="ig">    </span><span class="hv">counts</span>[<span class="hv">ch</span>] = <span class="hv">counts</span>[<span class="hv">ch</span>] + <span class="hd">1</span>
+<span class="ig">    </span><span class="ig">    </span><span class="hk">else</span>:
+<span class="ig">    </span><span class="ig">    </span><span class="ig">    </span><span class="hv">counts</span>[<span class="hv">ch</span>] = <span class="hd">1</span>
+<span class="ig">    </span><span class="hk">return</span> <span class="hv">counts</span>
+
+<span class="hv">message</span> = <span class="hf">input</span>(<span class="hq">"Message: "</span>)
+<span class="hv">message</span> = <span class="hv">message</span>.<span class="hf">upper</span>()
+<span class="hv">counts</span> = <span class="hf">tally</span>(<span class="hv">message</span>)
+<span class="hk">for</span> <span class="hv">ch</span> <span class="hs">in</span> <span class="hv">counts</span>:
+<span class="ig">    </span><span class="hf">print</span>(<span class="hv">ch</span>, <span class="hq">"*"</span> * <span class="hv">counts</span>[<span class="hv">ch</span>], <span class="hv">counts</span>[<span class="hv">ch</span>])
+
+<span class="hv">best</span> = <span class="hq">""</span>
+<span class="hv">best_count</span> = <span class="hd">0</span>
+<span class="hk">for</span> <span class="hv">ch</span> <span class="hs">in</span> <span class="hv">counts</span>:
+<span class="ig">    </span><span class="hk">if</span> <span class="hv">counts</span>[<span class="hv">ch</span>] &gt; <span class="hv">best_count</span>:
+<span class="ig">    </span><span class="ig">    </span><span class="hv">best</span> = <span class="hv">ch</span>
+<span class="ig">    </span><span class="ig">    </span><span class="hv">best_count</span> = <span class="hv">counts</span>[<span class="hv">ch</span>]
+<span class="hf">print</span>(<span class="hs">f</span><span class="hq">"Most common: '</span><span class="hs">{</span><span class="hv">best</span><span class="hs">}</span><span class="hq">', </span><span class="hs">{</span><span class="hv">best_count</span><span class="hs">}</span><span class="hq"> times"</span>)
+
+<span class="hv">book</span> = {
+<span class="ig">    </span><span class="hq">"A"</span>: <span class="hq">"%"</span>, <span class="hq">"E"</span>: <span class="hq">"#"</span>, <span class="hq">"G"</span>: <span class="hq">"&amp;"</span>, <span class="hq">"H"</span>: <span class="hq">"="</span>, <span class="hq">"N"</span>: <span class="hq">"+"</span>,
+<span class="ig">    </span><span class="hq">"O"</span>: <span class="hq">"@"</span>, <span class="hq">"S"</span>: <span class="hq">"$"</span>, <span class="hq">"T"</span>: <span class="hq">"~"</span>, <span class="hq">"U"</span>: <span class="hq">"^"</span>, <span class="hq">"Y"</span>: <span class="hq">"?"</span>,
+}
+
+<span class="hs">def</span> <span class="hf">encode</span>(<span class="hv">text</span>):
+<span class="ig">    </span><span class="hv">out</span> = <span class="hq">""</span>
+<span class="ig">    </span><span class="hk">for</span> <span class="hv">ch</span> <span class="hs">in</span> <span class="hv">text</span>:
+<span class="ig">    </span><span class="ig">    </span><span class="hk">if</span> <span class="hv">ch</span> <span class="hs">in</span> <span class="hv">book</span>:
+<span class="ig">    </span><span class="ig">    </span><span class="ig">    </span><span class="hv">out</span> = <span class="hv">out</span> + <span class="hv">book</span>[<span class="hv">ch</span>]
+<span class="ig">    </span><span class="ig">    </span><span class="hk">else</span>:
+<span class="ig">    </span><span class="ig">    </span><span class="ig">    </span><span class="hv">out</span> = <span class="hv">out</span> + <span class="hv">ch</span>
+<span class="ig">    </span><span class="hk">return</span> <span class="hv">out</span>
+
+<span class="hf">print</span>(<span class="hs">f</span><span class="hq">"Original: </span><span class="hs">{</span><span class="hv">message</span><span class="hs">}</span><span class="hq">"</span>)
+<span class="hf">print</span>(<span class="hs">f</span><span class="hq">"Encoded:  </span><span class="hs">{</span><span class="hf">encode</span>(<span class="hv">message</span>)<span class="hs">}</span><span class="hq">"</span>)</code></pre></div><div class="inner"><button class="rev" data-target="p10-run" aria-controls="p10-run" aria-expanded="false" data-show="Show one run of the program" data-hide="Hide the run">Show one run of the program</button><div class="ans" id="p10-run"><p class="outlabel">What one run prints</p><pre class="out">Message: see you at the gate at ten
+S * 1
+E ***** 5
+  ****** 6
+Y * 1
+O * 1
+U * 1
+A *** 3
+T ***** 5
+H * 1
+G * 1
+N * 1
+Most common: &#x27; &#x27;, 6 times
+Original: SEE YOU AT THE GATE AT TEN
+Encoded:  $## ?@^ %~ ~=# &amp;%~# %~ ~#+</pre></div></div></div></div><div class="fold"><button class="rev" data-target="p10-chg" aria-controls="p10-chg" aria-expanded="false" data-show="2. Show where you can change it" data-hide="2. Hide where you can change it">2. Show where you can change it</button><div class="ans" id="p10-chg"><p>Make one change, then run the program. One change per run: if the program stops working, you know which change did it.</p><div class="chg"><p class="lbl">Change 1</p><h3>Draw the chart with a different character</h3><p>Find this line:</p><pre class="py"><code><span class="ig">    </span><span class="hf">print</span>(<span class="hv">ch</span>, <span class="hq">"*"</span> * <span class="hv">counts</span>[<span class="hv">ch</span>], <span class="hv">counts</span>[<span class="hv">ch</span>])</code></pre><p>Type this line in its place:</p><pre class="py"><code><span class="ig">    </span><span class="hf">print</span>(<span class="hv">ch</span>, <span class="hq">"#"</span> * <span class="hv">counts</span>[<span class="hv">ch</span>], <span class="hv">counts</span>[<span class="hv">ch</span>])</code></pre><p><b>What changes:</b> <code>"#" * counts[ch]</code> repeats the character once for each time <code>ch</code> was counted.</p></div><div class="chg"><p class="lbl">Change 2</p><h3>Add letters to the codebook</h3><p>Find this line:</p><pre class="py"><code><span class="ig">    </span><span class="hq">"O"</span>: <span class="hq">"@"</span>, <span class="hq">"S"</span>: <span class="hq">"$"</span>, <span class="hq">"T"</span>: <span class="hq">"~"</span>, <span class="hq">"U"</span>: <span class="hq">"^"</span>, <span class="hq">"Y"</span>: <span class="hq">"?"</span>,</code></pre><p>Add this line under it:</p><pre class="py"><code><span class="ig">    </span><span class="hq">"I"</span>: <span class="hq">"!"</span>, <span class="hq">"L"</span>: <span class="hq">"/"</span>, <span class="hq">"R"</span>: <span class="hq">"&lt;"</span>,</code></pre><p><b>What changes:</b> Each pair is a letter, a colon, and the character that takes the letter's place. Put a comma after every pair. With these three pairs added, the message <code>hello robot</code> is printed as <code>=#//@ &lt;@B@~</code></p></div><div class="chg"><p class="lbl">Change 3</p><h3>Count the characters</h3><p>Add this line at the end of the program, at the left edge:</p><pre class="py"><code><span class="hf">print</span>(<span class="hs">f</span><span class="hq">"</span><span class="hs">{</span><span class="hf">len</span>(<span class="hv">message</span>)<span class="hs">}</span><span class="hq"> characters, </span><span class="hs">{</span><span class="hf">len</span>(<span class="hv">counts</span>)<span class="hs">}</span><span class="hq"> of them different"</span>)</code></pre><p><b>What changes:</b> <code>len(message)</code> counts every character in the message, spaces too. <code>len(counts)</code> counts the keys in the dictionary, and there is one key for each different character. For the message in the run above it prints 26 and 11.</p></div></div></div><div class="fold"><button class="rev" data-target="p10-ask" aria-controls="p10-ask" aria-expanded="false" data-show="3. Show a prompt for Gemini" data-hide="3. Hide the prompt for Gemini">3. Show a prompt for Gemini</button><div class="ans" id="p10-ask"><p>Use this for a change that needs new lines you do not know how to write. Copy the prompt and paste it into Gemini. In place of <code>____</code>, type the one thing you want to change. Then paste your whole program under the last line of the prompt, <code>My program:</code>, and send it.</p><button class="copy" type="button" data-copy="p10-prompt" data-label="Copy the prompt">Copy the prompt</button><pre class="prompt" id="p10-prompt">I am learning Python in a beginner class. My program is below. It counts the characters in a message with a dictionary, prints a chart of stars, and prints the message in a code.
+
+I want to change one thing: ____
+
+Rules for your answer:
+1. Give me my whole program back with the change in it.
+2. Put the comment # NEW at the end of every line you add or change.
+3. Change as few lines as you can. Leave all the other lines as they are.
+4. Use only the kinds of lines my program already has. Do not use break, continue, while True, try, class, lambda, or global, and do not import anything new.
+5. After the program, explain each # NEW line in one short sentence that a fifth grader can read.
+
+My program:</pre><p><b>Ideas for the blank:</b></p><ul><li>write a function called decode that changes the coded message back, and print what it returns</li><li>count only the letters, and leave the spaces out of the chart</li><li>ask for two messages and print which one has the letter E more times</li></ul><p>When Gemini answers, read every line marked <code># NEW</code> before you run anything. The steps are in <a href="#gemini">Working with Gemini</a> near the top of this page.</p></div></div></section><section class="project" id="p11"><p class="chunk-no">Session 11 &middot; opens a window</p><h2>The bouncing ball</h2><p>The program opens a window. A ball moves and bounces off all four walls, and passes in front of a grey box in the middle. The terminal shows where the ball is for the first ten frames.</p><div class="fold"><button class="rev" data-target="p11-key" aria-controls="p11-key" aria-expanded="false" data-show="1. Show the whole program" data-hide="1. Hide the whole program">1. Show the whole program</button><div class="ans" id="p11-key"><p>Copy the program into a new file in VS Code. Save the file as <code>Jonathan_session11.py</code>, with your own first name in place of Jonathan. Run it before you change anything. Close the window with its own close button.</p><button class="copy" type="button" data-copy="p11-code" data-label="Copy the program">Copy the program</button><div id="p11-code"><pre class="py"><code><span class="hk">import</span> <span class="hc">pygame</span>
+
+<span class="hm"># ---- main variables: every number the program depends on ----</span>
+<span class="hn">WIDTH</span> = <span class="hd">640</span>
+<span class="hn">HEIGHT</span> = <span class="hd">480</span>
+<span class="hn">R</span> = <span class="hd">20</span>
+<span class="hn">SPEED_X</span> = <span class="hd">12</span>
+<span class="hn">SPEED_Y</span> = <span class="hd">7</span>
+<span class="hn">BG</span> = (<span class="hd">27</span>, <span class="hd">41</span>, <span class="hd">81</span>)
+<span class="hn">BALL</span> = (<span class="hd">252</span>, <span class="hd">211</span>, <span class="hd">77</span>)
+<span class="hn">BOX</span> = (<span class="hd">110</span>, <span class="hd">120</span>, <span class="hd">150</span>)
+<span class="hn">FPS</span> = <span class="hd">60</span>
+
+<span class="hc">pygame</span>.<span class="hf">init</span>()
+<span class="hv">screen</span> = <span class="hc">pygame</span>.<span class="hc">display</span>.<span class="hf">set_mode</span>((<span class="hn">WIDTH</span>, <span class="hn">HEIGHT</span>))
+<span class="hv">clock</span> = <span class="hc">pygame</span>.<span class="hc">time</span>.<span class="hc">Clock</span>()
+
+<span class="hv">x</span> = <span class="hd">320</span>
+<span class="hv">y</span> = <span class="hd">240</span>
+<span class="hv">vx</span> = <span class="hn">SPEED_X</span>
+<span class="hv">vy</span> = <span class="hn">SPEED_Y</span>
+<span class="hv">frame</span> = <span class="hd">0</span>
+
+<span class="hv">running</span> = <span class="hd">1</span>
+<span class="hk">while</span> <span class="hv">running</span>:
+<span class="ig">    </span><span class="hk">for</span> <span class="hv">event</span> <span class="hs">in</span> <span class="hc">pygame</span>.<span class="hc">event</span>.<span class="hf">get</span>():
+<span class="ig">    </span><span class="ig">    </span><span class="hk">if</span> <span class="hv">event</span>.<span class="hv">type</span> == <span class="hc">pygame</span>.<span class="hn">QUIT</span>:
+<span class="ig">    </span><span class="ig">    </span><span class="ig">    </span><span class="hv">running</span> = <span class="hd">0</span>
+<span class="ig">    </span><span class="hv">x</span> = <span class="hv">x</span> + <span class="hv">vx</span>
+<span class="ig">    </span><span class="hv">y</span> = <span class="hv">y</span> + <span class="hv">vy</span>
+<span class="ig">    </span><span class="hk">if</span> <span class="hv">x</span> &lt; <span class="hn">R</span>:
+<span class="ig">    </span><span class="ig">    </span><span class="hv">vx</span> = -<span class="hv">vx</span>
+<span class="ig">    </span><span class="hk">if</span> <span class="hv">x</span> &gt; <span class="hn">WIDTH</span> - <span class="hn">R</span>:
+<span class="ig">    </span><span class="ig">    </span><span class="hv">vx</span> = -<span class="hv">vx</span>
+<span class="ig">    </span><span class="hk">if</span> <span class="hv">y</span> &lt; <span class="hn">R</span>:
+<span class="ig">    </span><span class="ig">    </span><span class="hv">vy</span> = -<span class="hv">vy</span>
+<span class="ig">    </span><span class="hk">if</span> <span class="hv">y</span> &gt; <span class="hn">HEIGHT</span> - <span class="hn">R</span>:
+<span class="ig">    </span><span class="ig">    </span><span class="hv">vy</span> = -<span class="hv">vy</span>
+<span class="ig">    </span><span class="hv">frame</span> = <span class="hv">frame</span> + <span class="hd">1</span>
+<span class="ig">    </span><span class="hk">if</span> <span class="hv">frame</span> &lt; <span class="hd">11</span>:
+<span class="ig">    </span><span class="ig">    </span><span class="hf">print</span>(<span class="hs">f</span><span class="hq">"frame </span><span class="hs">{</span><span class="hv">frame</span><span class="hs">}</span><span class="hq">: x = </span><span class="hs">{</span><span class="hv">x</span><span class="hs">}</span><span class="hq">, y = </span><span class="hs">{</span><span class="hv">y</span><span class="hs">}</span><span class="hq">"</span>)
+<span class="ig">    </span><span class="hv">screen</span>.<span class="hf">fill</span>(<span class="hn">BG</span>)
+<span class="ig">    </span><span class="hc">pygame</span>.<span class="hc">draw</span>.<span class="hf">rect</span>(<span class="hv">screen</span>, <span class="hn">BOX</span>, (<span class="hd">270</span>, <span class="hd">190</span>, <span class="hd">100</span>, <span class="hd">100</span>))
+<span class="ig">    </span><span class="hc">pygame</span>.<span class="hc">draw</span>.<span class="hf">circle</span>(<span class="hv">screen</span>, <span class="hn">BALL</span>, (<span class="hv">x</span>, <span class="hv">y</span>), <span class="hn">R</span>)
+<span class="ig">    </span><span class="hc">pygame</span>.<span class="hc">display</span>.<span class="hf">flip</span>()
+<span class="ig">    </span><span class="hv">clock</span>.<span class="hf">tick</span>(<span class="hn">FPS</span>)
+
+<span class="hc">pygame</span>.<span class="hf">quit</span>()</code></pre></div><div class="inner"><button class="rev" data-target="p11-run" aria-controls="p11-run" aria-expanded="false" data-show="Show one run of the program" data-hide="Hide the run">Show one run of the program</button><div class="ans" id="p11-run"><p class="outlabel">What the terminal shows on one run</p><pre class="out">frame 1: x = 332, y = 247
+frame 2: x = 344, y = 254
+frame 3: x = 356, y = 261
+frame 4: x = 368, y = 268
+frame 5: x = 380, y = 275
+frame 6: x = 392, y = 282
+frame 7: x = 404, y = 289
+frame 8: x = 416, y = 296
+frame 9: x = 428, y = 303
+frame 10: x = 440, y = 310</pre></div></div></div></div><div class="fold"><button class="rev" data-target="p11-chg" aria-controls="p11-chg" aria-expanded="false" data-show="2. Show where you can change it" data-hide="2. Hide where you can change it">2. Show where you can change it</button><div class="ans" id="p11-chg"><p>Make one change, then run the program. One change per run: if the program stops working, you know which change did it.</p><div class="chg"><p class="lbl">Change 1</p><h3>Slow the ball down</h3><p>Find this line:</p><pre class="py"><code><span class="hn">SPEED_X</span> = <span class="hd">12</span></code></pre><p>Type this line in its place:</p><pre class="py"><code><span class="hn">SPEED_X</span> = <span class="hd">4</span></code></pre><p><b>What changes:</b> <code>SPEED_X</code> is how far the ball moves across the window on each frame. A smaller number is a slower ball. <code>SPEED_Y</code> does the same for up and down.</p></div><div class="chg"><p class="lbl">Change 2</p><h3>Make the ball bigger</h3><p>Find this line:</p><pre class="py"><code><span class="hn">R</span> = <span class="hd">20</span></code></pre><p>Type this line in its place:</p><pre class="py"><code><span class="hn">R</span> = <span class="hd">40</span></code></pre><p><b>What changes:</b> <code>R</code> is the radius of the ball. The four gates that turn the ball around use <code>R</code> too, so a bigger ball still turns around when its edge reaches a wall.</p></div><div class="chg"><p class="lbl">Change 3</p><h3>Change the colour of the ball</h3><p>Find this line:</p><pre class="py"><code><span class="hn">BALL</span> = (<span class="hd">252</span>, <span class="hd">211</span>, <span class="hd">77</span>)</code></pre><p>Type this line in its place:</p><pre class="py"><code><span class="hn">BALL</span> = (<span class="hd">220</span>, <span class="hd">38</span>, <span class="hd">38</span>)</code></pre><p><b>What changes:</b> The three numbers are how much red, green, and blue. This colour is red. <code>BG</code> and <code>BOX</code> change the background and the box the same way.</p></div><div class="chg"><p class="lbl">Change 4</p><h3>Leave a trail</h3><p>Find this line:</p><pre class="py"><code><span class="ig">    </span><span class="hv">screen</span>.<span class="hf">fill</span>(<span class="hn">BG</span>)</code></pre><p>Type a <code>#</code> and a space in front of it:</p><pre class="py"><code><span class="ig">    </span><span class="hm"># screen.fill(BG)</span></code></pre><p><b>What changes:</b> <code>screen.fill(BG)</code> paints over the whole window on every frame, before the box and the ball are drawn. With a <code>#</code> in front, Python skips the line, so every ball drawn so far stays on screen. The background is black, because nothing paints it with <code>BG</code> any more.</p></div></div></div><div class="fold"><button class="rev" data-target="p11-ask" aria-controls="p11-ask" aria-expanded="false" data-show="3. Show a prompt for Gemini" data-hide="3. Hide the prompt for Gemini">3. Show a prompt for Gemini</button><div class="ans" id="p11-ask"><p>Use this for a change that needs new lines you do not know how to write. Copy the prompt and paste it into Gemini. In place of <code>____</code>, type the one thing you want to change. Then paste your whole program under the last line of the prompt, <code>My program:</code>, and send it.</p><button class="copy" type="button" data-copy="p11-prompt" data-label="Copy the prompt">Copy the prompt</button><pre class="prompt" id="p11-prompt">I am learning Python in a beginner class. My program is below. It uses pygame to show a ball that bounces off the four walls of the window.
+
+I want to change one thing: ____
+
+Rules for your answer:
+1. Give me my whole program back with the change in it.
+2. Put the comment # NEW at the end of every line you add or change.
+3. Change as few lines as you can. Leave all the other lines as they are.
+4. Use only the kinds of lines my program already has. Do not use break, continue, while True, try, class, lambda, or global, and do not import anything new.
+5. Keep the one loop that starts with while running: and print any words in the terminal. Do not use pygame.font.
+6. After the program, explain each # NEW line in one short sentence that a fifth grader can read.
+
+My program:</pre><p><b>Ideas for the blank:</b></p><ul><li>add a second ball with its own speed and its own colour</li><li>change the colour of the ball every time it hits a wall</li><li>count the bounces, and print the count in the terminal each time the ball hits a wall</li></ul><p>When Gemini answers, read every line marked <code># NEW</code> before you run anything. The steps are in <a href="#gemini">Working with Gemini</a> near the top of this page.</p></div></div></section><section class="project" id="p12"><p class="chunk-no">Session 12 &middot; opens a window</p><h2>Coin grab</h2><p>A game in a window. Click the stick figure to pick it up, move the mouse to carry it, and click again to put it down. Each time the figure touches the coin, the coin jumps to a new spot and the score in the terminal goes up by 1. At 10 coins the window turns green and you win.</p><div class="fold"><button class="rev" data-target="p12-key" aria-controls="p12-key" aria-expanded="false" data-show="1. Show the whole program" data-hide="1. Hide the whole program">1. Show the whole program</button><div class="ans" id="p12-key"><p>Copy the program into a new file in VS Code. Save the file as <code>Jonathan_session12.py</code>, with your own first name in place of Jonathan. Run it before you change anything. Close the window with its own close button.</p><button class="copy" type="button" data-copy="p12-code" data-label="Copy the program">Copy the program</button><div id="p12-code"><pre class="py"><code><span class="hk">import</span> <span class="hc">random</span>
+<span class="hk">import</span> <span class="hc">pygame</span>
+
+<span class="hm"># ---- main variables: every number the game depends on ----</span>
+<span class="hn">WIDTH</span> = <span class="hd">600</span>
+<span class="hn">HEIGHT</span> = <span class="hd">400</span>
+<span class="hn">PLAYER_SIZE</span> = <span class="hd">50</span>
+<span class="hn">COIN_SIZE</span> = <span class="hd">30</span>
+<span class="hn">GOAL</span> = <span class="hd">10</span>
+<span class="hn">BG</span> = (<span class="hd">27</span>, <span class="hd">41</span>, <span class="hd">81</span>)
+<span class="hn">PLAYER</span> = (<span class="hd">248</span>, <span class="hd">250</span>, <span class="hd">252</span>)
+<span class="hn">COIN</span> = (<span class="hd">252</span>, <span class="hd">211</span>, <span class="hd">77</span>)
+<span class="hn">WIN</span> = (<span class="hd">29</span>, <span class="hd">91</span>, <span class="hd">57</span>)
+<span class="hn">FPS</span> = <span class="hd">60</span>
+
+<span class="hs">def</span> <span class="hf">draw_player</span>(<span class="hv">x</span>, <span class="hv">y</span>):
+<span class="ig">    </span><span class="hc">pygame</span>.<span class="hc">draw</span>.<span class="hf">circle</span>(<span class="hv">screen</span>, <span class="hn">PLAYER</span>, (<span class="hv">x</span>, <span class="hv">y</span> + <span class="hd">10</span>), <span class="hd">10</span>, <span class="hd">3</span>)
+<span class="ig">    </span><span class="hc">pygame</span>.<span class="hc">draw</span>.<span class="hf">line</span>(<span class="hv">screen</span>, <span class="hn">PLAYER</span>, (<span class="hv">x</span>, <span class="hv">y</span> + <span class="hd">20</span>), (<span class="hv">x</span>, <span class="hv">y</span> + <span class="hd">35</span>), <span class="hd">3</span>)
+<span class="ig">    </span><span class="hc">pygame</span>.<span class="hc">draw</span>.<span class="hf">rect</span>(<span class="hv">screen</span>, <span class="hn">PLAYER</span>, (<span class="hv">x</span> - <span class="hd">20</span>, <span class="hv">y</span> + <span class="hd">25</span>, <span class="hd">40</span>, <span class="hd">3</span>))
+<span class="ig">    </span><span class="hc">pygame</span>.<span class="hc">draw</span>.<span class="hf">line</span>(<span class="hv">screen</span>, <span class="hn">PLAYER</span>, (<span class="hv">x</span>, <span class="hv">y</span> + <span class="hd">35</span>), (<span class="hv">x</span> - <span class="hd">15</span>, <span class="hv">y</span> + <span class="hd">50</span>), <span class="hd">3</span>)
+<span class="ig">    </span><span class="hc">pygame</span>.<span class="hc">draw</span>.<span class="hf">line</span>(<span class="hv">screen</span>, <span class="hn">PLAYER</span>, (<span class="hv">x</span>, <span class="hv">y</span> + <span class="hd">35</span>), (<span class="hv">x</span> + <span class="hd">15</span>, <span class="hv">y</span> + <span class="hd">50</span>), <span class="hd">3</span>)
+
+<span class="hc">pygame</span>.<span class="hf">init</span>()
+<span class="hv">screen</span> = <span class="hc">pygame</span>.<span class="hc">display</span>.<span class="hf">set_mode</span>((<span class="hn">WIDTH</span>, <span class="hn">HEIGHT</span>))
+<span class="hv">clock</span> = <span class="hc">pygame</span>.<span class="hc">time</span>.<span class="hc">Clock</span>()
+
+<span class="hv">player</span> = <span class="hc">pygame</span>.<span class="hc">Rect</span>(<span class="hd">75</span>, <span class="hd">175</span>, <span class="hn">PLAYER_SIZE</span>, <span class="hn">PLAYER_SIZE</span>)
+<span class="hv">holding</span> = <span class="hd">0</span>
+<span class="hv">coin</span> = <span class="hc">pygame</span>.<span class="hc">Rect</span>(<span class="hd">300</span>, <span class="hd">200</span>, <span class="hn">COIN_SIZE</span>, <span class="hn">COIN_SIZE</span>)
+
+<span class="hv">score</span> = <span class="hd">0</span>
+<span class="hv">playing</span> = <span class="hd">1</span>
+<span class="hv">background</span> = <span class="hn">BG</span>
+
+<span class="hv">running</span> = <span class="hd">1</span>
+<span class="hk">while</span> <span class="hv">running</span>:
+<span class="ig">    </span><span class="hv">click</span> = <span class="hd">0</span>
+<span class="ig">    </span><span class="hk">for</span> <span class="hv">event</span> <span class="hs">in</span> <span class="hc">pygame</span>.<span class="hc">event</span>.<span class="hf">get</span>():
+<span class="ig">    </span><span class="ig">    </span><span class="hk">if</span> <span class="hv">event</span>.<span class="hv">type</span> == <span class="hc">pygame</span>.<span class="hn">QUIT</span>:
+<span class="ig">    </span><span class="ig">    </span><span class="ig">    </span><span class="hv">running</span> = <span class="hd">0</span>
+<span class="ig">    </span><span class="ig">    </span><span class="hk">if</span> <span class="hv">event</span>.<span class="hv">type</span> == <span class="hc">pygame</span>.<span class="hn">MOUSEBUTTONDOWN</span>:
+<span class="ig">    </span><span class="ig">    </span><span class="ig">    </span><span class="hv">click</span> = <span class="hd">1</span>
+<span class="ig"></span>
+<span class="ig">    </span><span class="hv">mouse</span> = <span class="hc">pygame</span>.<span class="hc">mouse</span>.<span class="hf">get_pos</span>()
+<span class="ig">    </span><span class="hk">if</span> <span class="hv">click</span> == <span class="hd">1</span> <span class="hs">and</span> <span class="hv">holding</span> == <span class="hd">1</span>:
+<span class="ig">    </span><span class="ig">    </span><span class="hv">holding</span> = <span class="hd">0</span>
+<span class="ig">    </span><span class="ig">    </span><span class="hf">print</span>(<span class="hq">"put down"</span>)
+<span class="ig">    </span><span class="hk">elif</span> <span class="hv">click</span> == <span class="hd">1</span> <span class="hs">and</span> <span class="hv">player</span>.<span class="hf">collidepoint</span>(<span class="hv">mouse</span>):
+<span class="ig">    </span><span class="ig">    </span><span class="hv">holding</span> = <span class="hd">1</span>
+<span class="ig">    </span><span class="ig">    </span><span class="hf">print</span>(<span class="hq">"picked up"</span>)
+<span class="ig">    </span><span class="hk">if</span> <span class="hv">holding</span> == <span class="hd">1</span>:
+<span class="ig">    </span><span class="ig">    </span><span class="hv">player</span>.<span class="hv">center</span> = <span class="hv">mouse</span>
+<span class="ig">    </span><span class="hk">if</span> <span class="hv">playing</span> == <span class="hd">1</span> <span class="hs">and</span> <span class="hv">player</span>.<span class="hf">colliderect</span>(<span class="hv">coin</span>):
+<span class="ig">    </span><span class="ig">    </span><span class="hv">coin</span>.<span class="hv">x</span> = <span class="hc">random</span>.<span class="hf">randint</span>(<span class="hd">0</span>, <span class="hn">WIDTH</span> - <span class="hn">COIN_SIZE</span>)
+<span class="ig">    </span><span class="ig">    </span><span class="hv">coin</span>.<span class="hv">y</span> = <span class="hc">random</span>.<span class="hf">randint</span>(<span class="hd">0</span>, <span class="hn">HEIGHT</span> - <span class="hn">COIN_SIZE</span>)
+<span class="ig">    </span><span class="ig">    </span><span class="hv">score</span> = <span class="hv">score</span> + <span class="hd">1</span>
+<span class="ig">    </span><span class="ig">    </span><span class="hf">print</span>(<span class="hs">f</span><span class="hq">"score </span><span class="hs">{</span><span class="hv">score</span><span class="hs">}</span><span class="hq">"</span>)
+<span class="ig">    </span><span class="hk">if</span> <span class="hv">playing</span> == <span class="hd">1</span> <span class="hs">and</span> <span class="hv">score</span> &gt;= <span class="hn">GOAL</span>:
+<span class="ig">    </span><span class="ig">    </span><span class="hv">playing</span> = <span class="hd">0</span>
+<span class="ig">    </span><span class="ig">    </span><span class="hv">background</span> = <span class="hn">WIN</span>
+<span class="ig">    </span><span class="ig">    </span><span class="hf">print</span>(<span class="hs">f</span><span class="hq">"You win with </span><span class="hs">{</span><span class="hv">score</span><span class="hs">}</span><span class="hq"> coins."</span>)
+<span class="ig"></span>
+<span class="ig">    </span><span class="hv">screen</span>.<span class="hf">fill</span>(<span class="hv">background</span>)
+<span class="ig">    </span><span class="hc">pygame</span>.<span class="hc">draw</span>.<span class="hf">rect</span>(<span class="hv">screen</span>, <span class="hn">COIN</span>, <span class="hv">coin</span>)
+<span class="ig">    </span><span class="hf">draw_player</span>(<span class="hv">player</span>.<span class="hv">centerx</span>, <span class="hv">player</span>.<span class="hv">top</span>)
+<span class="ig">    </span><span class="hc">pygame</span>.<span class="hc">display</span>.<span class="hf">flip</span>()
+<span class="ig">    </span><span class="hv">clock</span>.<span class="hf">tick</span>(<span class="hn">FPS</span>)
+
+<span class="hf">print</span>(<span class="hs">f</span><span class="hq">"final score </span><span class="hs">{</span><span class="hv">score</span><span class="hs">}</span><span class="hq">"</span>)
+<span class="hc">pygame</span>.<span class="hf">quit</span>()</code></pre></div><div class="inner"><button class="rev" data-target="p12-run" aria-controls="p12-run" aria-expanded="false" data-show="Show one run of the program" data-hide="Hide the run">Show one run of the program</button><div class="ans" id="p12-run"><p>In this run the figure is picked up and carried to the coin again and again until the game is won.</p><p class="outlabel">What the terminal shows on one run</p><pre class="out">picked up
+score 1
+score 2
+score 3
+score 4
+score 5
+score 6
+score 7
+score 8
+score 9
+score 10
+You win with 10 coins.
+final score 10</pre></div></div></div></div><div class="fold"><button class="rev" data-target="p12-chg" aria-controls="p12-chg" aria-expanded="false" data-show="2. Show where you can change it" data-hide="2. Hide where you can change it">2. Show where you can change it</button><div class="ans" id="p12-chg"><p>Make one change, then run the program. One change per run: if the program stops working, you know which change did it.</p><div class="chg"><p class="lbl">Change 1</p><h3>Win at 5 coins</h3><p>Find this line:</p><pre class="py"><code><span class="hn">GOAL</span> = <span class="hd">10</span></code></pre><p>Type this line in its place:</p><pre class="py"><code><span class="hn">GOAL</span> = <span class="hd">5</span></code></pre><p><b>What changes:</b> <code>GOAL</code> is the number of coins that wins the game. It is one of the main variables at the top, so this is the only line to change.</p></div><div class="chg"><p class="lbl">Change 2</p><h3>Make the coin bigger or smaller</h3><p>Find this line:</p><pre class="py"><code><span class="hn">COIN_SIZE</span> = <span class="hd">30</span></code></pre><p>Type this line in its place:</p><pre class="py"><code><span class="hn">COIN_SIZE</span> = <span class="hd">60</span></code></pre><p><b>What changes:</b> A bigger coin is easier to touch. A smaller coin, such as 15, is harder. The two lines that move the coin use <code>COIN_SIZE</code> too, so the whole coin stays inside the window.</p></div><div class="chg"><p class="lbl">Change 3</p><h3>Make each coin worth 2</h3><p>Find this line:</p><pre class="py"><code><span class="ig">    </span><span class="ig">    </span><span class="hv">score</span> = <span class="hv">score</span> + <span class="hd">1</span></code></pre><p>Type this line in its place:</p><pre class="py"><code><span class="ig">    </span><span class="ig">    </span><span class="hv">score</span> = <span class="hv">score</span> + <span class="hd">2</span></code></pre><p><b>What changes:</b> The score goes up by 2 on each touch, so the game is won after 5 touches.</p></div><div class="chg"><p class="lbl">Change 4</p><h3>Fill in the head of the stick figure</h3><p>Find this line:</p><pre class="py"><code><span class="ig">    </span><span class="hc">pygame</span>.<span class="hc">draw</span>.<span class="hf">circle</span>(<span class="hv">screen</span>, <span class="hn">PLAYER</span>, (<span class="hv">x</span>, <span class="hv">y</span> + <span class="hd">10</span>), <span class="hd">10</span>, <span class="hd">3</span>)</code></pre><p>Type this line in its place:</p><pre class="py"><code><span class="ig">    </span><span class="hc">pygame</span>.<span class="hc">draw</span>.<span class="hf">circle</span>(<span class="hv">screen</span>, <span class="hn">PLAYER</span>, (<span class="hv">x</span>, <span class="hv">y</span> + <span class="hd">10</span>), <span class="hd">10</span>)</code></pre><p><b>What changes:</b> The last value, 3, was how thick the line of the circle is. With that value taken out, pygame fills the circle in. Take out the comma in front of it too.</p></div><div class="chg"><p class="lbl">Change 5</p><h3>Change the colour of the coin</h3><p>Find this line:</p><pre class="py"><code><span class="hn">COIN</span> = (<span class="hd">252</span>, <span class="hd">211</span>, <span class="hd">77</span>)</code></pre><p>Type this line in its place:</p><pre class="py"><code><span class="hn">COIN</span> = (<span class="hd">37</span>, <span class="hd">99</span>, <span class="hd">235</span>)</code></pre><p><b>What changes:</b> The three numbers are how much red, green, and blue. This colour is blue. <code>BG</code>, <code>PLAYER</code>, and <code>WIN</code> change the background, the stick figure, and the winning colour the same way.</p></div></div></div><div class="fold"><button class="rev" data-target="p12-ask" aria-controls="p12-ask" aria-expanded="false" data-show="3. Show a prompt for Gemini" data-hide="3. Hide the prompt for Gemini">3. Show a prompt for Gemini</button><div class="ans" id="p12-ask"><p>Use this for a change that needs new lines you do not know how to write. Copy the prompt and paste it into Gemini. In place of <code>____</code>, type the one thing you want to change. Then paste your whole program under the last line of the prompt, <code>My program:</code>, and send it.</p><button class="copy" type="button" data-copy="p12-prompt" data-label="Copy the prompt">Copy the prompt</button><pre class="prompt" id="p12-prompt">I am learning Python in a beginner class. My program is below. It is a pygame game. I carry a stick figure with the mouse and touch a coin to score. I win at 10 coins.
+
+I want to change one thing: ____
+
+Rules for your answer:
+1. Give me my whole program back with the change in it.
+2. Put the comment # NEW at the end of every line you add or change.
+3. Change as few lines as you can. Leave all the other lines as they are.
+4. Use only the kinds of lines my program already has. Do not use break, continue, while True, try, class, lambda, or global, and do not import anything new.
+5. Keep the one loop that starts with while running: and print any words in the terminal. Do not use pygame.font.
+6. After the program, explain each # NEW line in one short sentence that a fifth grader can read.
+
+My program:</pre><p><b>Ideas for the blank:</b></p><ul><li>add a red square that takes 1 away from the score when the figure touches it</li><li>make the coin a little smaller each time it is grabbed</li><li>count the frames, and print how many seconds it took to win</li></ul><p>When Gemini answers, read every line marked <code># NEW</code> before you run anything. The steps are in <a href="#gemini">Working with Gemini</a> near the top of this page.</p></div></div></section><section class="project" id="p13"><p class="chunk-no">Session 12 &middot; opens a window</p><h2>Coin grab, the longer game</h2><p>The same game with three coins, kept in a list, and a time limit of 30 seconds. If the time runs out before you have 10 coins, the window turns red.</p><div class="fold"><button class="rev" data-target="p13-key" aria-controls="p13-key" aria-expanded="false" data-show="1. Show the whole program" data-hide="1. Hide the whole program">1. Show the whole program</button><div class="ans" id="p13-key"><p>Copy the program into a new file in VS Code. Save the file as <code>Jonathan_session12.py</code>, with your own first name in place of Jonathan. Run it before you change anything. Close the window with its own close button.</p><button class="copy" type="button" data-copy="p13-code" data-label="Copy the program">Copy the program</button><div id="p13-code"><pre class="py"><code><span class="hk">import</span> <span class="hc">random</span>
+<span class="hk">import</span> <span class="hc">pygame</span>
+
+<span class="hm"># ---- main variables: every number the game depends on ----</span>
+<span class="hn">WIDTH</span> = <span class="hd">600</span>
+<span class="hn">HEIGHT</span> = <span class="hd">400</span>
+<span class="hn">PLAYER_SIZE</span> = <span class="hd">50</span>
+<span class="hn">COIN_SIZE</span> = <span class="hd">30</span>
+<span class="hn">GOAL</span> = <span class="hd">10</span>
+<span class="hn">SECONDS</span> = <span class="hd">30</span>
+<span class="hn">BG</span> = (<span class="hd">27</span>, <span class="hd">41</span>, <span class="hd">81</span>)
+<span class="hn">PLAYER</span> = (<span class="hd">248</span>, <span class="hd">250</span>, <span class="hd">252</span>)
+<span class="hn">COIN</span> = (<span class="hd">252</span>, <span class="hd">211</span>, <span class="hd">77</span>)
+<span class="hn">WIN</span> = (<span class="hd">29</span>, <span class="hd">91</span>, <span class="hd">57</span>)
+<span class="hn">LOSE</span> = (<span class="hd">156</span>, <span class="hd">43</span>, <span class="hd">34</span>)
+<span class="hn">FPS</span> = <span class="hd">60</span>
+
+<span class="hs">def</span> <span class="hf">draw_player</span>(<span class="hv">x</span>, <span class="hv">y</span>):
+<span class="ig">    </span><span class="hc">pygame</span>.<span class="hc">draw</span>.<span class="hf">circle</span>(<span class="hv">screen</span>, <span class="hn">PLAYER</span>, (<span class="hv">x</span>, <span class="hv">y</span> + <span class="hd">10</span>), <span class="hd">10</span>, <span class="hd">3</span>)
+<span class="ig">    </span><span class="hc">pygame</span>.<span class="hc">draw</span>.<span class="hf">line</span>(<span class="hv">screen</span>, <span class="hn">PLAYER</span>, (<span class="hv">x</span>, <span class="hv">y</span> + <span class="hd">20</span>), (<span class="hv">x</span>, <span class="hv">y</span> + <span class="hd">35</span>), <span class="hd">3</span>)
+<span class="ig">    </span><span class="hc">pygame</span>.<span class="hc">draw</span>.<span class="hf">rect</span>(<span class="hv">screen</span>, <span class="hn">PLAYER</span>, (<span class="hv">x</span> - <span class="hd">20</span>, <span class="hv">y</span> + <span class="hd">25</span>, <span class="hd">40</span>, <span class="hd">3</span>))
+<span class="ig">    </span><span class="hc">pygame</span>.<span class="hc">draw</span>.<span class="hf">line</span>(<span class="hv">screen</span>, <span class="hn">PLAYER</span>, (<span class="hv">x</span>, <span class="hv">y</span> + <span class="hd">35</span>), (<span class="hv">x</span> - <span class="hd">15</span>, <span class="hv">y</span> + <span class="hd">50</span>), <span class="hd">3</span>)
+<span class="ig">    </span><span class="hc">pygame</span>.<span class="hc">draw</span>.<span class="hf">line</span>(<span class="hv">screen</span>, <span class="hn">PLAYER</span>, (<span class="hv">x</span>, <span class="hv">y</span> + <span class="hd">35</span>), (<span class="hv">x</span> + <span class="hd">15</span>, <span class="hv">y</span> + <span class="hd">50</span>), <span class="hd">3</span>)
+
+<span class="hc">pygame</span>.<span class="hf">init</span>()
+<span class="hv">screen</span> = <span class="hc">pygame</span>.<span class="hc">display</span>.<span class="hf">set_mode</span>((<span class="hn">WIDTH</span>, <span class="hn">HEIGHT</span>))
+<span class="hv">clock</span> = <span class="hc">pygame</span>.<span class="hc">time</span>.<span class="hc">Clock</span>()
+
+<span class="hv">player</span> = <span class="hc">pygame</span>.<span class="hc">Rect</span>(<span class="hd">75</span>, <span class="hd">175</span>, <span class="hn">PLAYER_SIZE</span>, <span class="hn">PLAYER_SIZE</span>)
+<span class="hv">holding</span> = <span class="hd">0</span>
+<span class="hv">coins</span> = [
+<span class="ig">    </span><span class="hc">pygame</span>.<span class="hc">Rect</span>(<span class="hd">100</span>, <span class="hd">100</span>, <span class="hn">COIN_SIZE</span>, <span class="hn">COIN_SIZE</span>),
+<span class="ig">    </span><span class="hc">pygame</span>.<span class="hc">Rect</span>(<span class="hd">300</span>, <span class="hd">200</span>, <span class="hn">COIN_SIZE</span>, <span class="hn">COIN_SIZE</span>),
+<span class="ig">    </span><span class="hc">pygame</span>.<span class="hc">Rect</span>(<span class="hd">500</span>, <span class="hd">300</span>, <span class="hn">COIN_SIZE</span>, <span class="hn">COIN_SIZE</span>),
+]
+
+<span class="hv">score</span> = <span class="hd">0</span>
+<span class="hv">playing</span> = <span class="hd">1</span>
+<span class="hv">background</span> = <span class="hn">BG</span>
+<span class="hv">frame</span> = <span class="hd">0</span>
+
+<span class="hv">running</span> = <span class="hd">1</span>
+<span class="hk">while</span> <span class="hv">running</span>:
+<span class="ig">    </span><span class="hv">click</span> = <span class="hd">0</span>
+<span class="ig">    </span><span class="hk">for</span> <span class="hv">event</span> <span class="hs">in</span> <span class="hc">pygame</span>.<span class="hc">event</span>.<span class="hf">get</span>():
+<span class="ig">    </span><span class="ig">    </span><span class="hk">if</span> <span class="hv">event</span>.<span class="hv">type</span> == <span class="hc">pygame</span>.<span class="hn">QUIT</span>:
+<span class="ig">    </span><span class="ig">    </span><span class="ig">    </span><span class="hv">running</span> = <span class="hd">0</span>
+<span class="ig">    </span><span class="ig">    </span><span class="hk">if</span> <span class="hv">event</span>.<span class="hv">type</span> == <span class="hc">pygame</span>.<span class="hn">MOUSEBUTTONDOWN</span>:
+<span class="ig">    </span><span class="ig">    </span><span class="ig">    </span><span class="hv">click</span> = <span class="hd">1</span>
+<span class="ig"></span>
+<span class="ig">    </span><span class="hv">mouse</span> = <span class="hc">pygame</span>.<span class="hc">mouse</span>.<span class="hf">get_pos</span>()
+<span class="ig">    </span><span class="hk">if</span> <span class="hv">click</span> == <span class="hd">1</span> <span class="hs">and</span> <span class="hv">holding</span> == <span class="hd">1</span>:
+<span class="ig">    </span><span class="ig">    </span><span class="hv">holding</span> = <span class="hd">0</span>
+<span class="ig">    </span><span class="ig">    </span><span class="hf">print</span>(<span class="hq">"put down"</span>)
+<span class="ig">    </span><span class="hk">elif</span> <span class="hv">click</span> == <span class="hd">1</span> <span class="hs">and</span> <span class="hv">player</span>.<span class="hf">collidepoint</span>(<span class="hv">mouse</span>):
+<span class="ig">    </span><span class="ig">    </span><span class="hv">holding</span> = <span class="hd">1</span>
+<span class="ig">    </span><span class="ig">    </span><span class="hf">print</span>(<span class="hq">"picked up"</span>)
+<span class="ig">    </span><span class="hk">if</span> <span class="hv">holding</span> == <span class="hd">1</span>:
+<span class="ig">    </span><span class="ig">    </span><span class="hv">player</span>.<span class="hv">center</span> = <span class="hv">mouse</span>
+<span class="ig">    </span><span class="hv">frame</span> = <span class="hv">frame</span> + <span class="hd">1</span>
+<span class="ig">    </span><span class="hk">for</span> <span class="hv">coin</span> <span class="hs">in</span> <span class="hv">coins</span>:
+<span class="ig">    </span><span class="ig">    </span><span class="hk">if</span> <span class="hv">playing</span> == <span class="hd">1</span> <span class="hs">and</span> <span class="hv">player</span>.<span class="hf">colliderect</span>(<span class="hv">coin</span>):
+<span class="ig">    </span><span class="ig">    </span><span class="ig">    </span><span class="hv">coin</span>.<span class="hv">x</span> = <span class="hc">random</span>.<span class="hf">randint</span>(<span class="hd">0</span>, <span class="hn">WIDTH</span> - <span class="hn">COIN_SIZE</span>)
+<span class="ig">    </span><span class="ig">    </span><span class="ig">    </span><span class="hv">coin</span>.<span class="hv">y</span> = <span class="hc">random</span>.<span class="hf">randint</span>(<span class="hd">0</span>, <span class="hn">HEIGHT</span> - <span class="hn">COIN_SIZE</span>)
+<span class="ig">    </span><span class="ig">    </span><span class="ig">    </span><span class="hv">score</span> = <span class="hv">score</span> + <span class="hd">1</span>
+<span class="ig">    </span><span class="ig">    </span><span class="ig">    </span><span class="hf">print</span>(<span class="hs">f</span><span class="hq">"score </span><span class="hs">{</span><span class="hv">score</span><span class="hs">}</span><span class="hq">"</span>)
+<span class="ig">    </span><span class="hk">if</span> <span class="hv">playing</span> == <span class="hd">1</span> <span class="hs">and</span> <span class="hv">score</span> &gt;= <span class="hn">GOAL</span>:
+<span class="ig">    </span><span class="ig">    </span><span class="hv">playing</span> = <span class="hd">0</span>
+<span class="ig">    </span><span class="ig">    </span><span class="hv">background</span> = <span class="hn">WIN</span>
+<span class="ig">    </span><span class="ig">    </span><span class="hf">print</span>(<span class="hs">f</span><span class="hq">"You win with </span><span class="hs">{</span><span class="hv">score</span><span class="hs">}</span><span class="hq"> coins."</span>)
+<span class="ig">    </span><span class="hk">if</span> <span class="hv">playing</span> == <span class="hd">1</span> <span class="hs">and</span> <span class="hv">frame</span> == <span class="hn">SECONDS</span> * <span class="hn">FPS</span>:
+<span class="ig">    </span><span class="ig">    </span><span class="hv">playing</span> = <span class="hd">0</span>
+<span class="ig">    </span><span class="ig">    </span><span class="hv">background</span> = <span class="hn">LOSE</span>
+<span class="ig">    </span><span class="ig">    </span><span class="hf">print</span>(<span class="hs">f</span><span class="hq">"Time is up. You got </span><span class="hs">{</span><span class="hv">score</span><span class="hs">}</span><span class="hq"> coins."</span>)
+<span class="ig"></span>
+<span class="ig">    </span><span class="hv">screen</span>.<span class="hf">fill</span>(<span class="hv">background</span>)
+<span class="ig">    </span><span class="hk">for</span> <span class="hv">coin</span> <span class="hs">in</span> <span class="hv">coins</span>:
+<span class="ig">    </span><span class="ig">    </span><span class="hc">pygame</span>.<span class="hc">draw</span>.<span class="hf">rect</span>(<span class="hv">screen</span>, <span class="hn">COIN</span>, <span class="hv">coin</span>)
+<span class="ig">    </span><span class="hf">draw_player</span>(<span class="hv">player</span>.<span class="hv">centerx</span>, <span class="hv">player</span>.<span class="hv">top</span>)
+<span class="ig">    </span><span class="hc">pygame</span>.<span class="hc">display</span>.<span class="hf">flip</span>()
+<span class="ig">    </span><span class="hv">clock</span>.<span class="hf">tick</span>(<span class="hn">FPS</span>)
+
+<span class="hf">print</span>(<span class="hs">f</span><span class="hq">"final score </span><span class="hs">{</span><span class="hv">score</span><span class="hs">}</span><span class="hq">"</span>)
+<span class="hc">pygame</span>.<span class="hf">quit</span>()</code></pre></div><div class="inner"><button class="rev" data-target="p13-run" aria-controls="p13-run" aria-expanded="false" data-show="Show one run of the program" data-hide="Hide the run">Show one run of the program</button><div class="ans" id="p13-run"><p>In this run the figure grabs 4 coins and then stays still until the time runs out.</p><p class="outlabel">What the terminal shows on one run</p><pre class="out">picked up
+score 1
+score 2
+score 3
+score 4
+Time is up. You got 4 coins.
+final score 4</pre></div></div></div></div><div class="fold"><button class="rev" data-target="p13-chg" aria-controls="p13-chg" aria-expanded="false" data-show="2. Show where you can change it" data-hide="2. Hide where you can change it">2. Show where you can change it</button><div class="ans" id="p13-chg"><p>Make one change, then run the program. One change per run: if the program stops working, you know which change did it.</p><div class="chg"><p class="lbl">Change 1</p><h3>Change the time limit</h3><p>Find this line:</p><pre class="py"><code><span class="hn">SECONDS</span> = <span class="hd">30</span></code></pre><p>Type this line in its place:</p><pre class="py"><code><span class="hn">SECONDS</span> = <span class="hd">15</span></code></pre><p><b>What changes:</b> <code>SECONDS</code> is how long the player has. The gate near the end of the loop compares the frame counter with <code>SECONDS * FPS</code>, so this is the only line to change.</p></div><div class="chg"><p class="lbl">Change 2</p><h3>Add a fourth coin</h3><p>Find this line:</p><pre class="py"><code><span class="ig">    </span><span class="hc">pygame</span>.<span class="hc">Rect</span>(<span class="hd">500</span>, <span class="hd">300</span>, <span class="hn">COIN_SIZE</span>, <span class="hn">COIN_SIZE</span>),</code></pre><p>Add this line under it:</p><pre class="py"><code><span class="ig">    </span><span class="hc">pygame</span>.<span class="hc">Rect</span>(<span class="hd">300</span>, <span class="hd">50</span>, <span class="hn">COIN_SIZE</span>, <span class="hn">COIN_SIZE</span>),</code></pre><p><b>What changes:</b> Each line in the list is one coin: where it starts and how big it is. Both <code>for coin in coins:</code> loops go through the whole list, so the new coin is drawn and can be grabbed with no other change.</p></div><div class="chg"><p class="lbl">Change 3</p><h3>Need more coins to win</h3><p>Find this line:</p><pre class="py"><code><span class="hn">GOAL</span> = <span class="hd">10</span></code></pre><p>Type this line in its place:</p><pre class="py"><code><span class="hn">GOAL</span> = <span class="hd">20</span></code></pre><p><b>What changes:</b> <code>GOAL</code> is the number of coins that wins the game. A higher goal makes the game harder, because the time limit stays at 30 seconds.</p></div></div></div><div class="fold"><button class="rev" data-target="p13-ask" aria-controls="p13-ask" aria-expanded="false" data-show="3. Show a prompt for Gemini" data-hide="3. Hide the prompt for Gemini">3. Show a prompt for Gemini</button><div class="ans" id="p13-ask"><p>Use this for a change that needs new lines you do not know how to write. Copy the prompt and paste it into Gemini. In place of <code>____</code>, type the one thing you want to change. Then paste your whole program under the last line of the prompt, <code>My program:</code>, and send it.</p><button class="copy" type="button" data-copy="p13-prompt" data-label="Copy the prompt">Copy the prompt</button><pre class="prompt" id="p13-prompt">I am learning Python in a beginner class. My program is below. It is a pygame game. I carry a stick figure with the mouse and touch coins to score. There are three coins and a time limit of 30 seconds.
+
+I want to change one thing: ____
+
+Rules for your answer:
+1. Give me my whole program back with the change in it.
+2. Put the comment # NEW at the end of every line you add or change.
+3. Change as few lines as you can. Leave all the other lines as they are.
+4. Use only the kinds of lines my program already has. Do not use break, continue, while True, try, class, lambda, or global, and do not import anything new.
+5. Keep the one loop that starts with while running: and print any words in the terminal. Do not use pygame.font.
+6. After the program, explain each # NEW line in one short sentence that a fifth grader can read.
+
+My program:</pre><p><b>Ideas for the blank:</b></p><ul><li>add a second kind of coin, drawn in another colour, that is worth 3</li><li>give the player 5 more seconds for every coin grabbed</li><li>print how many seconds are left, once every second</li></ul><p>When Gemini answers, read every line marked <code># NEW</code> before you run anything. The steps are in <a href="#gemini">Working with Gemini</a> near the top of this page.</p></div></div></section><section class="opener" id="show"><h2>When you show your project</h2><p>Do these three things, in this order. Practise them twice with the person next to you.</p><ol><li><b>Run.</b> Start the program and say in one sentence what it is.</li><li><b>Point.</b> Show one line you changed and read it out loud.</li><li><b>Tell.</b> Say what the program does now that it did not do before.</li></ol></section></div></main><nav class="pager"><span></span><a href="beginner_semester_hub.html?v=35">Course home</a><span></span></nav><footer><div class="wrap"><p>Beyond Vibe Coding, beginner semester, Fall 2026. The showcase page, written by a generator in <code>build/</code>. Every program on this page is the one on its session page, and every program and every change listed under it was run when the site was built.</p></div></footer>
+<script>
+document.addEventListener('click', function(e){
+  var b = e.target.closest('button.rev');
+  if(!b) return;
+  var t = document.getElementById(b.getAttribute('data-target'));
+  if(!t) return;
+  var open = t.classList.toggle('open');
+  b.setAttribute('aria-expanded', open ? 'true' : 'false');
+  b.textContent = open ? b.getAttribute('data-hide') : b.getAttribute('data-show');
+  var group = b.closest('.choices');
+  if(!group || !open) return;
+  group.querySelectorAll('button.rev').forEach(function(o){
+    if(o === b) return;
+    var ot = document.getElementById(o.getAttribute('data-target'));
+    if(ot){ ot.classList.remove('open'); }
+    o.setAttribute('aria-expanded', 'false');
+  });
+});
+</script>
+</body>
+</html>

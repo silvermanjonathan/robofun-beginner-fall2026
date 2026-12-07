@@ -53,6 +53,7 @@ Homepage: https://silvermanjonathan.github.io/robofun-beginner-fall2026/beginner
 | `session14_commission_and_demo.html` | Commission and demo day |
 | `friday_bonus_distance_and_bumpers.html` | Friday bonus: distance and bumpers |
 | `extra_remainders_cipher_wheel.html` | Extra, no date: remainders and the cipher wheel. Session 9 until November 2026. |
+| `showcase_every_project.html` | Showcase, no date yet: the finished program for every project from sessions 1 to 12, each with the places a student can change it and a prompt for Gemini. Added December 2026. |
 
 ## Environment
 
@@ -221,6 +222,7 @@ build/builds.py        the other builds written one line at a time, with their q
 build/extras.py        the extra cards and their answer keys, sessions 1 to 3 and 5
 build/graphs.py        session 4's figures: the rules as arrows, and the tree of pairs
 build/pdf.py           renders the worksheets to PDF
+build/showcase.py      the showcase page: every project's finished program, its changes, and its Gemini prompt
 ```
 
 ```
@@ -688,3 +690,36 @@ browser, one card to a sheet, with the clues printed and the answers left off.
 - **2026-11-23, v34.** Session 12 has two banners: "No typing. Just thinking." above
   the opener, and "Typing starts here." above the build. Set by `"banners": True`.
   Version pin `?v=34`.
+- **2026-12-06, v35.** New page, `showcase_every_project.html` (`build/showcase.py`),
+  for a session where each student takes one finished project, changes it, and shows
+  it to their family. It is not one of the fourteen sessions and has no date yet; the
+  hub lists it after the extra page, marked S. The page has thirteen projects: the
+  build of each of sessions 1 to 12, with session 12 twice (the game, and the longer
+  game with three coins and a time limit). Each project has three parts, each behind
+  its own button. Part 1 is the whole program, with a Copy the program button and one
+  real run behind a second button. Part 2 is where the program can be changed by
+  hand: 44 changes in all, each one the line to find and the line to type, with a
+  sentence on what changes. Part 3 is a prompt for Gemini with a blank for the
+  change the student wants, a Copy the prompt button, and three ideas for the blank.
+  The prompt asks for the whole program back, `# NEW` on every line added or changed,
+  as few changed lines as possible, nothing from the course's exclusion list, and a
+  one-sentence explanation of each new line; for a window program it also asks for
+  the one frame loop and no `pygame.font`. A section near the top gives the steps for
+  working with Gemini and two more prompts (explain a line again, fix an error). The
+  page ends with run, point, tell. It has no opener, hinge, exits, or teacher panel.
+  Nothing is typed twice: each program is read from its session's own build
+  (`builds.py`, `sessions_b.py`, `session12.py`), and session 5's three tools are
+  joined into one file with the functions at the top. Every program is run when the
+  site is built, and so is every change: `showcase.py` makes the edit to the program
+  and runs the result, with the same typed answers, seed, frames, and mouse as the
+  session page unless the change gives its own. The build stops if a line to find is
+  not in the program exactly once, if a changed program ends with an error, or if a
+  run does not print what a sentence says it prints; three sentences have a second run
+  of their own for this. Not machine-checked: the ideas for Gemini, and what a window
+  looks like after a change (seven of the changed windows were saved as pictures and
+  looked at by hand). The copy buttons use `navigator.clipboard` and fall back to
+  `document.execCommand('copy')`, because the pages are shown inside another site's
+  frame. Built with Python 3.13 and pygame 2.6.1, which give every other page byte
+  for byte apart from the pin; the hub gains one list item. Checked in Chromium at
+  1280px and 390px with every part open and the three fonts loaded: no sideways
+  scroll, and at 1280px no code is wider than its box. Version pin `?v=35`.

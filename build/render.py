@@ -40,9 +40,16 @@ def short(s):
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 OUT = os.environ.get("BVC_OUT", ROOT)
-VERSION = "34"
+VERSION = "35"
 REPO = "robofun-beginner-fall2026"
 PUBLISHED = "2026-11-22"
+# the showcase page (showcase.py): every project's finished program, where to change it,
+# and a prompt for Gemini. It has no date yet. The hub links to it by these names.
+SHOWCASE_SLUG = "showcase_every_project"
+SHOWCASE_TITLE = "Showcase: every project, finished"
+SHOWCASE_SUB = ("The whole program for every project from sessions 1 to 12. Pick one, change it, "
+                "and show it to your family.")
+SHOWCASE_DATE = "Date to be decided"
 TMP = os.environ.get("BVC_TMP",
                      os.path.join(tempfile.gettempdir(), "bvc_beginner_build"))
 
@@ -1406,6 +1413,12 @@ def render_hub():
                  '<span class="meta">' + s["mon"] + ' &middot; ' + s["fri"] + '</span>'
                  '<span class="meta">' + html.escape(s["subtitle"]) + '</span>'
                  '</div></li>')
+    # the showcase page is not one of the fourteen sessions and has no date yet
+    b.append('<li class="bonus"><span class="n">S</span><div>'
+             '<a href="' + link(SHOWCASE_SLUG) + '">' + html.escape(SHOWCASE_TITLE) + '</a>'
+             '<span class="meta">' + SHOWCASE_DATE + ' &middot; ' + SHOWCASE_DATE + '</span>'
+             '<span class="meta">' + html.escape(SHOWCASE_SUB) + '</span>'
+             '</div></li>')
     b.append('</ul></section>')
 
     b.append('<section><h2>Course pages</h2><div class="grid2">'
@@ -1846,6 +1859,12 @@ def main():
         files[xc["slug"] + "_key.html"] = page(label + ", answer key | Beyond Vibe Coding beginner",
                                               extras.key_page(s), head_extra=extras.HEAD)
         print("rendered", xc["slug"], "and its key")
+
+    # The showcase page lives in showcase.py, which imports this module the same way.
+    showcase = importlib.import_module("showcase")
+    files[SHOWCASE_SLUG + ".html"] = page(SHOWCASE_TITLE + " | Beyond Vibe Coding beginner",
+                                         showcase.showcase_page(), head_extra=showcase.HEAD)
+    print("rendered", SHOWCASE_SLUG)
 
     for name, text in files.items():
         with open(os.path.join(OUT, name), "w") as fh:
