@@ -1358,7 +1358,7 @@ def render_session(s, prev_s, next_s):
 
     b.append('<footer><div class="wrap">'
              '<p>Beyond Vibe Coding, beginner semester, Robofun Fall 2026. '
-             '110 West End Avenue. The Monday and Friday sections cover the same fourteen sessions.</p>'
+             'The Monday and Friday sections cover the same fourteen sessions.</p>'
              '<p>Mapped to NY Next Generation Learning Standards and the Standards for '
              'Mathematical Practice. Codes resolved through the ' + CONNECTOR + ' on '
              + RESOLVED_ON + '. <a href="' + link("standards_map") + '">Full standards map</a> '
@@ -1373,7 +1373,7 @@ def render_session(s, prev_s, next_s):
 
 def render_hub():
     b = ['<header class="top"><div class="wrap">']
-    b.append('<p class="eyebrow">Robofun &middot; Fall 2026 &middot; 110 West End Avenue</p>')
+    b.append('<p class="eyebrow">Robofun &middot; Fall 2026</p>')
     b.append('<h1>Beyond Vibe Coding: Python, beginner</h1>')
     b.append('<p class="sub">Fourteen sessions of ninety minutes. You read the code, '
              'trace it out loud, and then run it. Monday and Friday are separate classes '

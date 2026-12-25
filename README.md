@@ -1,7 +1,7 @@
 # robofun-beginner-fall2026
 
-Beyond Vibe Coding, beginner semester. Python for grades 5 to 8, Robofun Fall 2026,
-110 West End Avenue. Two beginner sections, Monday and Friday, working through the
+Beyond Vibe Coding, beginner semester. Python for grades 5 to 8, Robofun Fall 2026.
+Two beginner sections, Monday and Friday, working through the
 same fourteen required sessions. Session 6, the Mondrian, was added in October 2026,
 and session 12, the coin grab, in November 2026. Monday has twelve dates and took
 sessions 8 and 9 together on Nov 16; Friday has thirteen dates. So the last session,
